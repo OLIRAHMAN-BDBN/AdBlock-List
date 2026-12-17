@@ -3,7 +3,7 @@
 ! Description: Hide shorts, mixes, open app prompts, premium buttons, ads, comments, infinite scroll, and other distractions from YouTube in Soul Browser.
 ! Version: 2.0
 ! Expires: 4 days
-! Last modified: 17 Dec 2026
+! Last modified: 2026-12-17T15:52:37Z
 ! Homepage: https://github.com
 
 ! --------------------------------------------------
