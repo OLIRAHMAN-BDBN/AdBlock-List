@@ -1,0 +1,53 @@
+name: Update ad-block list timestamp
+
+on:
+  push:
+    paths:
+      - 'YouTube AdFree ABP.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  update-timestamp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Update last-modified metadata
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("YouTube AdFree ABP.txt")
+          lines = path.read_text(encoding="utf-8").splitlines()
+          timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          updated = []
+          inserted = False
+
+          for line in lines:
+              if line.startswith("! Last modified:"):
+                  if not inserted:
+                      updated.append(f"! Last modified: {timestamp}")
+                      inserted = True
+              else:
+                  updated.append(line)
+
+          if not inserted:
+              updated.insert(1 if updated and updated[0].startswith("[Adblock Plus") else 0,
+                             f"! Last modified: {timestamp}")
+
+          path.write_text("\n".join(updated) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit timestamp update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "YouTube AdFree ABP.txt"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update ad-block list timestamp"
+            git push
+          fi
