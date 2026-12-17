@@ -10,7 +10,7 @@ _**Get RID Of Distractions**_
 
 <br>
 
-Adblock filters for various websitez.
+Adblock filters for various websites.
 
 *Originally created as Remove YouTube Distraction, now expanded into RID Filters.*
 
