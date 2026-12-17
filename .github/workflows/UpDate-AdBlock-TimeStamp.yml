@@ -1,4 +1,4 @@
-name: Update ad-block list timestamp
+name: UpDate AdBlock-List TimeStamp
 
 on:
   push:
