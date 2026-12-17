@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'YouTube AdFree ABP.txt'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,26 +19,27 @@ jobs:
       - name: Update last-modified metadata
         run: |
           python3 - <<'PY'
-          from datetime import datetime, timezone
+          from datetime import datetime
           from pathlib import Path
+          from zoneinfo import ZoneInfo
 
           path = Path("YouTube AdFree ABP.txt")
           lines = path.read_text(encoding="utf-8").splitlines()
-          timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          timestamp = datetime.now(ZoneInfo("Asia/Dhaka")).strftime("%B %d, %Y # %H:%M:%S BDT")
           updated = []
           inserted = False
 
           for line in lines:
-              if line.startswith("! Last modified:"):
+              if line.startswith(("! Last modified:", "! Last Modified Time:")):
                   if not inserted:
-                      updated.append(f"! Last modified: {timestamp}")
+                      updated.append(f"! Last Modified Time: {timestamp}")
                       inserted = True
               else:
                   updated.append(line)
 
           if not inserted:
               updated.insert(1 if updated and updated[0].startswith("[Adblock Plus") else 0,
-                             f"! Last modified: {timestamp}")
+                             f"! Last Modified Time: {timestamp}")
 
           path.write_text("\n".join(updated) + "\n", encoding="utf-8")
           PY
