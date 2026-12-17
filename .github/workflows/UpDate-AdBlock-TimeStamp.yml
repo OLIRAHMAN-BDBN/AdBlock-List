@@ -13,45 +13,67 @@ jobs:
   update-timestamp:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-
       - name: Update last-modified metadata
-        run: |
-          python3 - <<'PY'
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const path = "YouTube AdFree ABP.txt";
+            const branch = context.ref.replace("refs/heads/", "");
+            const { data: file } = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              ref: branch,
+            });
 
-          path = Path("YouTube AdFree ABP.txt")
-          lines = path.read_text(encoding="utf-8").splitlines()
-          timestamp = datetime.now(ZoneInfo("Asia/Dhaka")).strftime("%B %d, %Y # %H:%M:%S BDT")
-          updated = []
-          inserted = False
+            if (Array.isArray(file) || file.type !== "file") {
+              throw new Error(`${path} is not a file`);
+            }
 
-          for line in lines:
-              if line.startswith(("! Last modified:", "! Last Modified Time:")):
-                  if not inserted:
-                      updated.append(f"! Last Modified Time: {timestamp}")
-                      inserted = True
-              else:
-                  updated.append(line)
+            const source = Buffer.from(file.content, "base64").toString("utf8");
+            const trailingNewline = source.endsWith("\n");
+            const lines = source.split(/\r?\n/);
+            if (trailingNewline) lines.pop();
 
-          if not inserted:
-              updated.insert(1 if updated and updated[0].startswith("[Adblock Plus") else 0,
-                             f"! Last Modified Time: {timestamp}")
+            const parts = Object.fromEntries(
+              new Intl.DateTimeFormat("en-US", {
+                timeZone: "Asia/Dhaka",
+                year: "numeric",
+                month: "long",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23",
+              }).formatToParts(new Date()).map(({ type, value }) => [type, value]),
+            );
+            const timestamp = `${parts.month} ${parts.day}, ${parts.year} # ${parts.hour}:${parts.minute}:${parts.second} BDT`;
 
-          path.write_text("\n".join(updated) + "\n", encoding="utf-8")
-          PY
+            let inserted = false;
+            const updated = [];
+            for (const line of lines) {
+              if (line.startsWith("! Last modified:") || line.startsWith("! Last Modified Time:")) {
+                if (!inserted) {
+                  updated.push(`! Last Modified Time: ${timestamp}`);
+                  inserted = true;
+                }
+              } else {
+                updated.push(line);
+              }
+            }
 
-      - name: Commit timestamp update
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "YouTube AdFree ABP.txt"
-          if ! git diff --cached --quiet; then
-            git commit -m "Update ad-block list timestamp"
-            git push origin "HEAD:${GITHUB_REF}"
-          fi
+            if (!inserted) {
+              updated.splice(updated[0]?.startsWith("[Adblock Plus") ? 1 : 0, 0,
+                `! Last Modified Time: ${timestamp}`);
+            }
+
+            const content = updated.join("\n") + (trailingNewline ? "\n" : "");
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              message: "Update ad-block list timestamp",
+              content: Buffer.from(content, "utf8").toString("base64"),
+              sha: file.sha,
+              branch,
+            });
