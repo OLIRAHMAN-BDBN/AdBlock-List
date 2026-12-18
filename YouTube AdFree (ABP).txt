@@ -362,11 +362,9 @@ m.youtube.com##.ytwSlimVideoInformationRendererTitle a[href^="/hashtag/"]
 ! Hashtags — Inline Watch Metadata (Mobile)
 ! --------------------------------------------------
 
-m.youtube.com##.slim-video-information-content a[href*="/hashtag/"]
-m.youtube.com##.slim-video-information-content span:has(> a[href*="/hashtag/"])
-m.youtube.com##.ytwSlimVideoInformationRendererSubtitle a[href*="/hashtag/"]
-m.youtube.com##.ytwSlimVideoInformationRendererSubtitle span:has(> a[href*="/hashtag/"])
-m.youtube.com##ytm-slim-video-information-renderer a[href*="/hashtag/"]
-m.youtube.com##ytm-slim-video-information-renderer span:has(> a[href*="/hashtag/"])
-m.youtube.com##yt-attributed-string:has(a[href*="/hashtag/"]) a[href*="/hashtag/"]
-m.youtube.com##span.yt-core-attributed-string:has(> a[href*="/hashtag/"])
+https://youtube.com##.slim-video-information-content a[href*="/results?search_query=%23"]
+https://youtube.com##.ytwSlimVideoInformationRendererSubtitle a[href*="/results?search_query=%23"]
+https://youtube.com##ytm-slim-video-information-renderer span.yt-core-attributed-string--link-inherit-color
+https://youtube.com##.slim-video-information-content span.yt-core-attributed-string--link-inherit-color
+https://youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string--link-inherit-color
+https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string--link-inherit-color
