@@ -1,8 +1,8 @@
 [Adblock Plus 2.0]
 ! Title: Remove YouTube Distraction (ABP)
 ! Description: Hide shorts, ads, comments, infinite scroll, and other distractions from YouTube.
-! Version: 1.1
-! Last Modified Time: December 18, 2026 # 13:42:26 BDT
+! Version: 1.2
+! Last modified: 18 Dec 2026 07:47 UTC
 ! Expires: 4 days (update frequency)
 ! Homepage: https://github.com
 
@@ -15,6 +15,11 @@
 
 ! Hide YouTube search suggestions
 youtube.com##.ytSearchboxComponentSuggestionsContainer
+
+! Hide Homepage & Feed Header Chips (Desktop & Mobile)
+youtube.com##ytm-feed-filter-chip-bar-renderer
+youtube.com##yt-chip-cloud-renderer
+youtube.com##iron-selector#chips
 
 ! Shared UI & Metadata
 youtube.com##grid-shelf-view-model.ytGridShelfViewModelHost
@@ -245,6 +250,16 @@ www.youtube.com##.ytd-video-owner-renderer.style-scope.yt-simple-endpoint
 
 m.youtube.com##ytm-companion-ad-renderer
 m.youtube.com##ytm-promoted-sparkles-web-renderer
+
+
+! --------------------------------------------------
+! Homepage & Header Chips (Mobile)
+! --------------------------------------------------
+
+m.youtube.com##ytm-feed-filter-chip-bar-renderer
+m.youtube.com##ytm-chip-cloud-renderer
+m.youtube.com##.feed-filter-chip-bar-sticky-header
+m.youtube.com##.chip-bar-contents
 
 
 ! --------------------------------------------------
