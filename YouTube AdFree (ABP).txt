@@ -42,6 +42,10 @@ youtube.com##yt-collections-stack:not(:has(a[href*="list=WL"], a[href*="list=LL"
 youtube.com##a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"])
 youtube.com##a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"])
 
+! Hashtags — Shared (Desktop & Mobile)
+youtube.com##a[href^="/hashtag/"]
+youtube.com##a.yt-core-attributed-string__link[href^="/hashtag/"]
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -108,6 +112,17 @@ www.youtube.com##ytd-rich-item-renderer:has(a[href*="?list="]:not([href*="?list=
 www.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
 www.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
 www.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+
+! --------------------------------------------------
+! Hashtags (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##a[href^="/hashtag/"]
+www.youtube.com###super-title
+www.youtube.com##ytd-watch-metadata #super-title
+www.youtube.com##ytd-watch-metadata a[href^="/hashtag/"]
+www.youtube.com###description a[href^="/hashtag/"]
+www.youtube.com##yt-formatted-string.super-title
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -323,3 +338,12 @@ m.youtube.com##ytm-video-with-context-renderer:has(a[href*="?list="]:not([href*=
 m.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
 m.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
 m.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+
+! --------------------------------------------------
+! Hashtags (Mobile)
+! --------------------------------------------------
+
+m.youtube.com##a[href^="/hashtag/"]
+m.youtube.com##.slim-video-information-title a[href^="/hashtag/"]
+m.youtube.com##ytm-slim-video-metadata-section-renderer a[href^="/hashtag/"]
+m.youtube.com##.ytwSlimVideoInformationRendererTitle a[href^="/hashtag/"]
