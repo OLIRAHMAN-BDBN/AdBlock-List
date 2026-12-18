@@ -1,0 +1,361 @@
+! Title: YouTube AdFree (AdGuard)
+! Description: Hide shorts, ads and other distractions from YouTube.
+! Version: 1.8
+! Last modified: 18 Dec 2026
+! Expires: 4 days (update frequency)
+! Homepage: https://github.io
+
+! ==================================================
+! 1. ALL YOUTUBE DOMAINS (youtube.com)
+! ==================================================
+
+! Kept enabled: Search suggestions
+! ||suggestqueries*.youtube.com^
+! youtube.com##.ytSearchboxComponentSuggestionsContainer
+
+! Hide Homepage & Feed Header Chips (Desktop & Mobile)
+youtube.com##ytm-feed-filter-chip-bar-renderer
+youtube.com##yt-chip-cloud-renderer
+youtube.com##iron-selector#chips
+
+! Shorts — Shared (Brave yt-shorts.txt)
+youtube.com##.ytGridShelfViewModelHost
+youtube.com##grid-shelf-view-model.ytGridShelfViewModelHost
+youtube.com##ytm-reel-shelf-renderer
+youtube.com##ytm-shorts-lockup-view-model-v2
+youtube.com##.media-item-thumbnail-container[aria-hidden][href^="/shorts/"]
+youtube.com##.rich-section-content.fresh-feeds-dismissals
+youtube.com###items.yt-horizontal-list-renderer > ytd-reel-item-renderer
+youtube.com##.pivot-shorts.pivot-bar-item-tab
+youtube.com##.yt-simple-endpoint[title="Shorts"]
+
+! Mixes & Playlists — Shared (Desktop & Mobile, excluding Watch Later & Liked Videos)
+youtube.com##ytd-radio-renderer
+youtube.com##ytd-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+youtube.com##ytm-radio-renderer
+youtube.com##ytm-compact-radio-renderer
+youtube.com##ytm-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+youtube.com##ytm-compact-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+youtube.com##yt-collections-stack:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+youtube.com##a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"])
+youtube.com##a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"])
+
+! Hashtags — Shared (Desktop & Mobile, including inline metadata row)
+youtube.com##a[href*="/hashtag/"]
+youtube.com##span.yt-core-attributed-string--link-inherit-color:has(a[href*="/hashtag/"])
+youtube.com##span:has(> a[href*="/hashtag/"])
+
+! AI Keyword in Video Cards — Shared (AdGuard Extended CSS)
+youtube.com#?#yt-lockup-view-model:-abp-contains(/\bAI\b/i)
+
+! Shared UI & Metadata
+youtube.com##.ytwHowThisWasMadeSectionViewModelHost
+youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
+
+! Commented out because it hides the mobile comment teaser box under playing videos
+! youtube.com##.ytVideoMetadataCarouselViewModelHost
+
+! Kept enabled: Thumbnail duration, channel avatar, channel name, view count & published time
+! youtube.com##div.ytContentMetadataViewModelMetadataRow
+! youtube.com##.ytBadgeShapeText
+! youtube.com##.ytLockupMetadataViewModelAvatar
+! youtube.com##.ytBadgeShapeTypography.ytBadgeShapeModern.ytBadgeShapeNoText.ytBadgeShapeDefault.ytBadgeShapeHost
+
+! Explicit Exception Rules to force-show Comments
+youtube.com#@##comments
+youtube.com#@##comment-teaser
+youtube.com#@#ytm-comment-section-renderer
+youtube.com#@#ytm-comments-entry-point-header-renderer
+youtube.com#@#ytm-comments-entry-point-teaser-renderer
+youtube.com#@#.ytVideoMetadataCarouselViewModelHost
+
+! ==================================================
+! 2. DESKTOP YOUTUBE (www.youtube.com)
+! ==================================================
+
+! --------------------------------------------------
+! Ads (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##ytd-mealbar-promo-renderer
+www.youtube.com##ytd-carousel-ad-renderer
+www.youtube.com##ytd-ad-slot-renderer
+www.youtube.com##ytd-action-companion-ad-renderer
+www.youtube.com##.ytd-display-ad-renderer
+www.youtube.com###masthead-ad
+
+! --------------------------------------------------
+! Shorts — Core & Shelves (Desktop)
+! --------------------------------------------------
+
+! Kill Shorts everywhere via internal attributes
+www.youtube.com##*[is_short]
+www.youtube.com##ytd-video-renderer[is_short="true"]
+www.youtube.com##ytd-rich-item-renderer[is_short="true"]
+www.youtube.com##ytd-grid-video-renderer[is_short]
+
+! Shorts shelves
+www.youtube.com##ytd-reel-shelf-renderer
+
+! --------------------------------------------------
+! Mixes & Playlists (Desktop, excluding Watch Later & Liked Videos)
+! --------------------------------------------------
+
+www.youtube.com##ytd-radio-renderer
+www.youtube.com##ytd-compact-radio-renderer
+www.youtube.com##ytd-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+www.youtube.com##ytd-compact-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+www.youtube.com##ytd-grid-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+www.youtube.com##ytd-rich-item-renderer:has(ytd-radio-renderer)
+www.youtube.com##ytd-rich-item-renderer:has(ytd-playlist-renderer):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+www.youtube.com##ytd-rich-item-renderer:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+www.youtube.com##ytd-rich-item-renderer:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
+www.youtube.com##ytd-rich-item-renderer:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+www.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+www.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
+www.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+
+! --------------------------------------------------
+! Hashtags (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##a[href^="/hashtag/"]
+www.youtube.com###super-title
+www.youtube.com##ytd-watch-metadata #super-title
+www.youtube.com##ytd-watch-metadata a[href^="/hashtag/"]
+www.youtube.com###description a[href^="/hashtag/"]
+www.youtube.com##yt-formatted-string.super-title
+
+! --------------------------------------------------
+! Hashtags — Inline Watch Metadata (Desktop)
+! --------------------------------------------------
+
+www.youtube.com###info a[href*="/hashtag/"]
+www.youtube.com###info span:has(> a[href*="/hashtag/"])
+www.youtube.com##ytd-watch-info-text a[href*="/hashtag/"]
+www.youtube.com##ytd-watch-info-text span:has(> a[href*="/hashtag/"])
+
+! --------------------------------------------------
+! AI Keyword in Video Title, Metadata & Snippets (Desktop)
+! --------------------------------------------------
+
+www.youtube.com#?#ytd-rich-item-renderer:-abp-contains(/\bAI\b/i)
+www.youtube.com#?#ytd-video-renderer:-abp-contains(/\bAI\b/i)
+www.youtube.com#?#ytd-compact-video-renderer:-abp-contains(/\bAI\b/i)
+www.youtube.com#?#ytd-grid-video-renderer:-abp-contains(/\bAI\b/i)
+www.youtube.com#?#ytd-playlist-video-renderer:-abp-contains(/\bAI\b/i)
+www.youtube.com#?#ytd-playlist-panel-video-renderer:-abp-contains(/\bAI\b/i)
+
+! --------------------------------------------------
+! Thumbnails & Hover Effects (Desktop)
+! --------------------------------------------------
+
+! Disable autoplay-on-hover previews
+www.youtube.com###video-preview
+www.youtube.com##ytd-thumbnail-overlay-loading-preview-renderer[is-preview-loading]
+www.youtube.com###mouseover-overlay
+
+! Uncomment if you want NO thumbnails at all
+! www.youtube.com##ytd-thumbnail
+
+! --------------------------------------------------
+! Homepage (Desktop)
+! --------------------------------------------------
+
+! Remove homepage entirely
+www.youtube.com##ytd-browse[page-subtype="home"]
+
+! If homepage is enabled, keep it minimal
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row:nth-child(n+2)
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row + ytd-rich-section-renderer
+
+! --------------------------------------------------
+! Sidebar / Related Videos (Desktop)
+! --------------------------------------------------
+
+! Kill entire right sidebar
+www.youtube.com###secondary
+www.youtube.com###related
+
+! Left navigation drawer
+www.youtube.com##tp-yt-app-drawer#guide
+www.youtube.com##ytd-mini-guide-renderer[role="navigation"]
+www.youtube.com##yt-icon-button#guide-button
+
+! --------------------------------------------------
+! Left Bar — Links & Sections (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##a:not(#logo)[href="/"]
+www.youtube.com##a[href="/feed/trending"]
+www.youtube.com##a[href="/feed/explore"]
+www.youtube.com##a[title="Shorts"]
+www.youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+www.youtube.com##a[href="/feed/subscriptions"]
+
+www.youtube.com###guide-links-primary
+www.youtube.com###guide-links-secondary
+www.youtube.com###copyright
+
+! --------------------------------------------------
+! Video Player — Endscreen & Overlays (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##.html5-endscreen
+www.youtube.com##.ytp-fullscreen-grid-stills-container
+www.youtube.com##div.ytp-pause-overlay
+www.youtube.com##.ytp-ce-element
+www.youtube.com##.ytp-cards-teaser
+www.youtube.com##button.ytp-button.ytp-cards-button
+
+! --------------------------------------------------
+! Video Player — Controls & Metadata (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##a.ytp-next-button
+www.youtube.com###menu-container
+www.youtube.com###actions
+www.youtube.com##button[scissor_button]
+www.youtube.com##like-button-view-model .yt-spec-button-shape-next__button-text-content
+www.youtube.com###owner-sub-count
+www.youtube.com##yt-chip-cloud-chip-renderer[hide-chip]
+www.youtube.com###chat
+
+! --------------------------------------------------
+! Comments (Kept enabled)
+! --------------------------------------------------
+! www.youtube.com###comments
+! www.youtube.com###comment-teaser
+! www.youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
+! www.youtube.com##ytd-comment-thread-renderer:not([timestamp_comment])
+! www.youtube.com###author-text
+! www.youtube.com###author-thumbnail
+! www.youtube.com###replies.ytd-comment-thread-renderer
+! www.youtube.com###vote-count-middle.ytd-comment-action-buttons-renderer
+! --------------------------------------------------
+! Search Results (Desktop)
+! --------------------------------------------------
+! Promoted results
+www.youtube.com###container.ytd-search ytd-search-pyv-renderer
+! Shorts in search
+www.youtube.com###container.ytd-search ytd-video-renderer[is_short="true"]
+www.youtube.com###container.ytd-search ytd-reel-shelf-renderer
+! Extra shelves & infinite scroll
+! www.youtube.com###container.ytd-search ytd-shelf-renderer
+! www.youtube.com##.ytd-search #contents > ytd-continuation-item-renderer
+! Latest from shelf in search result
+www.youtube.com##ytd-shelf-renderer.ytd-item-section-renderer.style-scope > .ytd-shelf-renderer.style-scope
+! --------------------------------------------------
+! Channel Page & Subscriptions (Desktop)
+! --------------------------------------------------
+www.youtube.com##*[is-channel-for-you-section]
+! Grid view
+www.youtube.com##ytd-grid-video-renderer[is_sub_short]
+www.youtube.com##ytd-grid-video-renderer[badge-text]
+! Rich view
+www.youtube.com##ytd-rich-item-renderer[is_sub_short]
+www.youtube.com##ytd-rich-item-renderer[badge-text]
+! --------------------------------------------------
+! Other & Header Elements (Desktop)
+! --------------------------------------------------
+www.youtube.com##ytd-notification-topbar-button-renderer
+www.youtube.com##ytd-item-section-renderer[is-playlist-suggestions]
+www.youtube.com##ytd-info-panel-container-renderer
+! People also search for
+www.youtube.com##ytd-horizontal-card-list-renderer.ytd-item-section-renderer.style-scope
+! Ai-generated description
+www.youtube.com###video-summary > .ytd-structured-description-content-renderer.style-scope
+! Social links in description
+www.youtube.com###social-links
+! Transcript & Channel link in description
+www.youtube.com##ytd-video-description-transcript-section-renderer.ytd-structured-description-content-renderer.style-scope
+www.youtube.com##ytd-video-description-infocards-section-renderer.ytd-structured-description-content-renderer.style-scope
+! Commented out because it hides comments on narrow/tablet desktop viewports
+! www.youtube.com##ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer.style-scope > .ytd-item-section-renderer.style-scope
+www.youtube.com###scroll-container > .yt-chip-cloud-renderer.style-scope
+! Hide video when ended (Theater Mode)
+www.youtube.com##ytd-watch-flexy[theater] video[style*=" top: -"]
+! Header elements
+www.youtube.com###logo
+www.youtube.com###end > .ytd-masthead.style-scope
+www.youtube.com###voice-search-button > .ytd-masthead.style-scope > yt-button-shape
+! Search
+! www.youtube.com###masthead > .ytd-masthead.style-scope
+! Metadata, Views, and Descriptions
+www.youtube.com##.ytd-video-renderer.style-scope.metadata-snippet-container
+www.youtube.com##.ytd-video-renderer.style-scope.metadata-snippet-container-one-line
+www.youtube.com###badges
+www.youtube.com###info-container
+www.youtube.com###structured-description > .ytd-structured-description-content-renderer.style-scope
+www.youtube.com##.ytd-video-owner-renderer.style-scope.yt-simple-endpoint
+! Kept enabled (Desktop): Channel name, view count & published time under thumbnails
+! www.youtube.com###metadata
+! www.youtube.com###channel-info
+! ==================================================
+! 3. MOBILE YOUTUBE (m.youtube.com)
+! ==================================================
+! --------------------------------------------------
+! Ads (Mobile)
+! --------------------------------------------------
+m.youtube.com##ytm-companion-ad-renderer
+m.youtube.com##ytm-promoted-sparkles-web-renderer
+! --------------------------------------------------
+! Homepage & Header Chips (Mobile)
+! --------------------------------------------------
+m.youtube.com##ytm-feed-filter-chip-bar-renderer
+m.youtube.com##ytm-chip-cloud-renderer
+m.youtube.com##.feed-filter-chip-bar-sticky-header
+m.youtube.com##.chip-bar-contents
+! --------------------------------------------------
+! Shorts (Mobile — Brave yt-shorts.txt + existing)
+! --------------------------------------------------
+m.youtube.com##.rich-section-content
+m.youtube.com##.big-shorts-singleton
+m.youtube.com##ytm-reel-shelf-renderer
+m.youtube.com##ytm-search ytd-video-renderer[is_short="true"]
+m.youtube.com##ytm-search ytm-video-with-context-renderer[is_short="true"]
+m.youtube.com##ytm-search ytm-reel-shelf-renderer
+! --------------------------------------------------
+! Mixes & Playlists (Mobile, excluding Watch Later & Liked Videos)
+! --------------------------------------------------
+m.youtube.com##ytm-radio-renderer
+m.youtube.com##ytm-compact-radio-renderer
+m.youtube.com##ytm-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+m.youtube.com##ytm-compact-playlist-renderer:not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+m.youtube.com##ytm-rich-item-renderer:has(ytm-radio-renderer)
+m.youtube.com##ytm-rich-item-renderer:has(ytm-playlist-renderer):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+m.youtube.com##ytm-rich-item-renderer:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+m.youtube.com##ytm-rich-item-renderer:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
+m.youtube.com##ytm-rich-item-renderer:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+m.youtube.com##ytm-video-with-context-renderer:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+m.youtube.com##ytm-video-with-context-renderer:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
+m.youtube.com##ytm-video-with-context-renderer:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+m.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
+m.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
+m.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+! --------------------------------------------------
+! Hashtags (Mobile)
+! --------------------------------------------------
+m.youtube.com##a[href^="/hashtag/"]
+m.youtube.com##.slim-video-information-title a[href^="/hashtag/"]
+m.youtube.com##ytm-slim-video-metadata-section-renderer a[href^="/hashtag/"]
+m.youtube.com##.ytwSlimVideoInformationRendererTitle a[href^="/hashtag/"]
+! --------------------------------------------------
+! Hashtags — Inline Watch Metadata (Mobile)
+! --------------------------------------------------
+m.youtube.com##.slim-video-information-content yt-attributed-string span > span:nth-child(n+2)
+m.youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="font-weight: 500"]
+m.youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="font-weight: 600"]
+m.youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="color: rgb(255, 255, 255)"]
+m.youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="color: rgb(15, 15, 15)"]
+m.youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string > span[style*="font-weight"]
+m.youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string > span[style*="color"]
+! --------------------------------------------------
+! AI Keyword in Video Title & Metadata (Mobile)
+! --------------------------------------------------
+m.youtube.com#?#ytm-rich-item-renderer:-abp-contains(/\bAI\b/i)
+m.youtube.com#?#ytm-video-with-context-renderer:-abp-contains(/\bAI\b/i)
+m.youtube.com#?#ytm-compact-video-renderer:-abp-contains(/\bAI\b/i)
+m.youtube.com#?#ytm-playlist-video-renderer:-abp-contains(/\bAI\b/i)
