@@ -362,9 +362,10 @@ m.youtube.com##.ytwSlimVideoInformationRendererTitle a[href^="/hashtag/"]
 ! Hashtags — Inline Watch Metadata (Mobile)
 ! --------------------------------------------------
 
-https://youtube.com##.slim-video-information-content a[href*="/results?search_query=%23"]
-https://youtube.com##.ytwSlimVideoInformationRendererSubtitle a[href*="/results?search_query=%23"]
-https://youtube.com##ytm-slim-video-information-renderer span.yt-core-attributed-string--link-inherit-color
-https://youtube.com##.slim-video-information-content span.yt-core-attributed-string--link-inherit-color
-https://youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string--link-inherit-color
-https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string--link-inherit-color
+https://youtube.com##.slim-video-information-content yt-attributed-string span > span:nth-child(n+2)
+https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="font-weight: 500"]
+https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="font-weight: 600"]
+https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="color: rgb(255, 255, 255)"]
+https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="color: rgb(15, 15, 15)"]
+https://youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string > span[style*="font-weight"]
+https://youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string > span[style*="color"]
