@@ -47,6 +47,9 @@ youtube.com##a[href*="/hashtag/"]
 youtube.com##span.yt-core-attributed-string--link-inherit-color:has(a[href*="/hashtag/"])
 youtube.com##span:has(> a[href*="/hashtag/"])
 
+! AI Keyword in Video Cards — Shared (uBlock Origin / AdGuard / ABP Extended)
+youtube.com##yt-lockup-view-model:has-text(/\bAI\b/i)
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -133,6 +136,17 @@ www.youtube.com###info a[href*="/hashtag/"]
 www.youtube.com###info span:has(> a[href*="/hashtag/"])
 www.youtube.com##ytd-watch-info-text a[href*="/hashtag/"]
 www.youtube.com##ytd-watch-info-text span:has(> a[href*="/hashtag/"])
+
+! --------------------------------------------------
+! AI Keyword in Video Title, Metadata & Snippets (Desktop)
+! --------------------------------------------------
+
+https://youtube.com##ytd-rich-item-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytd-video-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytd-compact-video-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytd-grid-video-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytd-playlist-video-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytd-playlist-panel-video-renderer:has-text(/\bAI\b/i)
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -369,3 +383,12 @@ https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text sp
 https://youtube.com##ytm-slim-video-metadata-section-renderer .secondary-text span.yt-core-attributed-string > span[style*="color: rgb(15, 15, 15)"]
 https://youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string > span[style*="font-weight"]
 https://youtube.com##.ytwSlimVideoInformationRendererSubtitle span.yt-core-attributed-string > span[style*="color"]
+
+! --------------------------------------------------
+! AI Keyword in Video Title & Metadata (Mobile)
+! --------------------------------------------------
+
+https://youtube.com##ytm-rich-item-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytm-video-with-context-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytm-compact-video-renderer:has-text(/\bAI\b/i)
+https://youtube.com##ytm-playlist-video-renderer:has-text(/\bAI\b/i)
