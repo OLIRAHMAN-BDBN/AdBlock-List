@@ -1,4 +1,3 @@
-! Last Modified Time: December 18, 2026 # 13:16:38 BDT
 ! Title: Remove YouTube Distraction (Soul Browser Compatible)
 ! Description: Hide shorts, ads, comments, infinite scroll, and other distractions from YouTube.
 ! Homepage: https://github.com
@@ -79,14 +78,14 @@ www.youtube.com###mouseover-overlay
 ! Homepage
 ! --------------------------------------------------
 
-! Remove homepage entirely
-www.youtube.com##ytd-browse[page-subtype="home"]
+! Remove homepage entirely (Disabled to keep homepage)
+! www.youtube.com##ytd-browse[page-subtype="home"]
 
-! If homepage is enabled, keep it minimal
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row:nth-child(n+2)
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row + ytd-rich-section-renderer
+! If homepage is enabled, keep it minimal (Disabled to keep full homepage & chips)
+! www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header
+! www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row:nth-child(n+2)
+! www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
+! www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row + ytd-rich-section-renderer
 
 
 ! --------------------------------------------------
@@ -97,47 +96,47 @@ www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #conte
 www.youtube.com###secondary
 www.youtube.com###related
 
-! Left navigation drawer
-www.youtube.com##tp-yt-app-drawer#guide
-www.youtube.com##ytd-mini-guide-renderer[role="navigation"]
-www.youtube.com##yt-icon-button#guide-button
+! Left navigation drawer (Disabled to keep sidebar)
+! www.youtube.com##tp-yt-app-drawer#guide
+! www.youtube.com##ytd-mini-guide-renderer[role="navigation"]
+! www.youtube.com##yt-icon-button#guide-button
 
 
 ! --------------------------------------------------
 ! Left Bar — Links
 ! --------------------------------------------------
 
-www.youtube.com##a:not(#logo)[href="/"]
-www.youtube.com##a[href="/feed/trending"]
-www.youtube.com##a[href="/feed/explore"]
-www.youtube.com##a[title="Shorts"]
-www.youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
-www.youtube.com##a[href="/feed/subscriptions"]
+! Disabled to keep sidebar links
+! www.youtube.com##a:not(#logo)[href="/"]
+! www.youtube.com##a[href="/feed/trending"]
+! www.youtube.com##a[href="/feed/explore"]
+! www.youtube.com##a[href="/feed/subscriptions"]
 
 
 ! --------------------------------------------------
 ! Left Bar — Sections
 ! --------------------------------------------------
 
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Music"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Movies & TV"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Live"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Gaming"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Podcasts"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Playables"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Memberships"])
+! Disabled to keep sidebar sections
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Music"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Movies & TV"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Live"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Gaming"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Podcasts"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Playables"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Memberships"])
 
-www.youtube.com##ytd-guide-section-renderer:has(ytd-guide-collapsible-entry-renderer)
+! www.youtube.com##ytd-guide-section-renderer:has(ytd-guide-collapsible-entry-renderer)
 
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Premium"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Music"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Kids"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Premium"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Music"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Kids"])
 
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Report history"])
+! www.youtube.com##ytd-guide-entry-renderer:has(>[title="Report history"])
 
-www.youtube.com###guide-links-primary
-www.youtube.com###guide-links-secondary
-www.youtube.com###copyright
+! www.youtube.com###guide-links-primary
+! www.youtube.com###guide-links-secondary
+! www.youtube.com###copyright
 
 
 ! --------------------------------------------------
@@ -242,9 +241,9 @@ www.youtube.com##ytd-video-description-infocards-section-renderer.ytd-structured
 ! Live chat carousel
 www.youtube.com##.ytVideoMetadataCarouselViewModelHost
 
-! remove serach suggestions for Tablet layout 
+! remove serach suggestions for Tablet layout (Chip cloud disabled to keep topic chips)
 www.youtube.com##ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer.style-scope > .ytd-item-section-renderer.style-scope
-www.youtube.com###scroll-container > .yt-chip-cloud-renderer.style-scope
+! www.youtube.com###scroll-container > .yt-chip-cloud-renderer.style-scope
 
 
 ! --------------------------------------------------
