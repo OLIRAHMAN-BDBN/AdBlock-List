@@ -42,9 +42,10 @@ youtube.com##yt-collections-stack:not(:has(a[href*="list=WL"], a[href*="list=LL"
 youtube.com##a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"])
 youtube.com##a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"])
 
-! Hashtags — Shared (Desktop & Mobile)
-youtube.com##a[href^="/hashtag/"]
-youtube.com##a.yt-core-attributed-string__link[href^="/hashtag/"]
+! Hashtags — Shared (Desktop & Mobile, including inline metadata row)
+youtube.com##a[href*="/hashtag/"]
+youtube.com##span.yt-core-attributed-string--link-inherit-color:has(a[href*="/hashtag/"])
+youtube.com##span:has(> a[href*="/hashtag/"])
 
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
@@ -123,6 +124,15 @@ www.youtube.com##ytd-watch-metadata #super-title
 www.youtube.com##ytd-watch-metadata a[href^="/hashtag/"]
 www.youtube.com###description a[href^="/hashtag/"]
 www.youtube.com##yt-formatted-string.super-title
+
+! --------------------------------------------------
+! Hashtags — Inline Watch Metadata (Desktop)
+! --------------------------------------------------
+
+www.youtube.com###info a[href*="/hashtag/"]
+www.youtube.com###info span:has(> a[href*="/hashtag/"])
+www.youtube.com##ytd-watch-info-text a[href*="/hashtag/"]
+www.youtube.com##ytd-watch-info-text span:has(> a[href*="/hashtag/"])
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -347,3 +357,16 @@ m.youtube.com##a[href^="/hashtag/"]
 m.youtube.com##.slim-video-information-title a[href^="/hashtag/"]
 m.youtube.com##ytm-slim-video-metadata-section-renderer a[href^="/hashtag/"]
 m.youtube.com##.ytwSlimVideoInformationRendererTitle a[href^="/hashtag/"]
+
+! --------------------------------------------------
+! Hashtags — Inline Watch Metadata (Mobile)
+! --------------------------------------------------
+
+m.youtube.com##.slim-video-information-content a[href*="/hashtag/"]
+m.youtube.com##.slim-video-information-content span:has(> a[href*="/hashtag/"])
+m.youtube.com##.ytwSlimVideoInformationRendererSubtitle a[href*="/hashtag/"]
+m.youtube.com##.ytwSlimVideoInformationRendererSubtitle span:has(> a[href*="/hashtag/"])
+m.youtube.com##ytm-slim-video-information-renderer a[href*="/hashtag/"]
+m.youtube.com##ytm-slim-video-information-renderer span:has(> a[href*="/hashtag/"])
+m.youtube.com##yt-attributed-string:has(a[href*="/hashtag/"]) a[href*="/hashtag/"]
+m.youtube.com##span.yt-core-attributed-string:has(> a[href*="/hashtag/"])
