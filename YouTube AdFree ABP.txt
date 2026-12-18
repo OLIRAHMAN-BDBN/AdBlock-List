@@ -3,7 +3,7 @@
 ! Description: Hide shorts, mixes, open app prompts, premium buttons, ads, comments, infinite scroll, and other distractions from YouTube.
 ! Version: 2.2
 ! Expires: 4 days
-! Last Modified Time: December 18, 2026 # 00:02:40 BDT
+! Last Modified Time: December 18, 2026 # 11:34:04 BDT
 ! Homepage: olirahman-bdbn.github.io/AdBlock-List/
 
 ! --------------------------------------------------
