@@ -1,3 +1,4 @@
+! Last Modified Time: December 18, 2026 # 13:16:38 BDT
 ! Title: Remove YouTube Distraction (Soul Browser Compatible)
 ! Description: Hide shorts, ads, comments, infinite scroll, and other distractions from YouTube.
 ! Homepage: https://github.com
