@@ -52,6 +52,10 @@ youtube.com#?#ytd-video-renderer:has(badge-shape:contains(/altered or synthetic/
 ! AI Keyword in Video Cards — Shared (AdGuard Extended CSS)
 youtube.com#?#yt-lockup-view-model:has-text(/\bAI\b/i)
 
+! Hide Videos Under 5 Minutes — Shared (AdGuard Extended CSS)
+youtube.com#?#yt-lockup-view-model:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#yt-lockup-view-model:has(badge-shape:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -169,6 +173,26 @@ www.youtube.com#?#ytd-compact-video-renderer:has-text(/\bAI\b/i)
 www.youtube.com#?#ytd-grid-video-renderer:has-text(/\bAI\b/i)
 www.youtube.com#?#ytd-playlist-video-renderer:has-text(/\bAI\b/i)
 www.youtube.com#?#ytd-playlist-panel-video-renderer:has-text(/\bAI\b/i)
+
+! --------------------------------------------------
+! Hide Videos Under 5 Minutes (Desktop)
+! --------------------------------------------------
+
+! Homepage, Subscriptions & Channel Grids
+www.youtube.com#?#ytd-rich-item-renderer:has(#time-status #text:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-rich-item-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-grid-video-renderer:has(#time-status #text:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-grid-video-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
+! Search Results & Channel Videos
+www.youtube.com#?#ytd-video-renderer:has(#time-status #text:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-video-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
+! Watch Page Up Next / Sidebar & Playlists
+www.youtube.com#?#ytd-compact-video-renderer:has(#time-status #text:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-compact-video-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-playlist-video-renderer:has(#time-status #text:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-playlist-panel-video-renderer:has(#time-status #text:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -395,3 +419,15 @@ m.youtube.com#?#ytm-rich-item-renderer:has-text(/\bAI\b/i)
 m.youtube.com#?#ytm-video-with-context-renderer:has-text(/\bAI\b/i)
 m.youtube.com#?#ytm-compact-video-renderer:has-text(/\bAI\b/i)
 m.youtube.com#?#ytm-playlist-video-renderer:has-text(/\bAI\b/i)
+
+! --------------------------------------------------
+! Hide Videos Under 5 Minutes (Mobile)
+! --------------------------------------------------
+
+m.youtube.com#?#ytm-rich-item-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+m.youtube.com#?#ytm-rich-item-renderer:has(ytm-thumbnail-overlay-time-status-renderer:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+m.youtube.com#?#ytm-video-with-context-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+m.youtube.com#?#ytm-video-with-context-renderer:has(ytm-thumbnail-overlay-time-status-renderer:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+m.youtube.com#?#ytm-compact-video-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+m.youtube.com#?#ytm-compact-video-renderer:has(ytm-thumbnail-overlay-time-status-renderer:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+m.youtube.com#?#ytm-playlist-video-renderer:has(.ytBadgeShapeText:contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
