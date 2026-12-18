@@ -71,7 +71,7 @@ m.youtube.com##ytm-compact-radio-renderer
 m.youtube.com##ytm-radio-renderer
 
 ! --------------------------------------------------
-! Block Shorts — Core (Desktop And Mobile)
+! Block Shorts — Core & Shelves (Desktop And Mobile)
 ! --------------------------------------------------
 
 ! Hide main page & global Shorts containers (Global)
@@ -80,15 +80,25 @@ youtube.com##.ytGridShelfViewModelHost:has(a[href^="/shorts/"])
 youtube.com##ytd-rich-shelf-renderer:has(a[href^="/shorts/"])
 youtube.com##ytd-rich-section-renderer:has(a[href^="/shorts/"])
 youtube.com##ytm-shorts-lockup-view-model-v2
+youtube.com##ytm-reel-shelf-renderer
+youtube.com##ytd-reel-shelf-renderer:has(a[href^="/shorts/"])
+youtube.com###items.yt-horizontal-list-renderer > ytd-reel-item-renderer
+youtube.com##.rich-section-content.fresh-feeds-dismissals
 
 ! Hide main page & global Shorts containers (Mobile)
 m.youtube.com##.rich-section-content
 m.youtube.com##.big-shorts-singleton
+m.youtube.com##ytm-reel-shelf-renderer
+
+! Hide main page & global Shorts containers (Desktop)
+www.youtube.com##ytd-reel-shelf-renderer
+www.youtube.com##ytd-rich-section-renderer:has(ytd-reel-shelf-renderer)
 
 ! Kill Shorts everywhere via native links and overlays (Global)
 youtube.com##ytm-media-item:has(a[href^="/shorts/"])
 youtube.com##.ytLockupViewModelWrapper:has(a[href^="/shorts/"])
 youtube.com##.media-item-thumbnail-container[aria-hidden][href^="/shorts/"]
+youtube.com##ytd-video-renderer > .ytd-video-renderer:has(a[href^="/shorts/"])
 
 ! Kill Shorts everywhere via native links and overlays (Desktop)
 www.youtube.com##ytd-video-renderer:has(a[href^="/shorts/"])
@@ -111,55 +121,44 @@ m.youtube.com##ytm-video-with-context-renderer:has([overlay-style="SHORTS"])
 m.youtube.com##ytm-rich-item-renderer:has([overlay-style="SHORTS"])
 
 ! --------------------------------------------------
-! Shorts — Shelves / Sections (Global)
+! Shorts — Navigation, Tabs & Homepage Chips (Desktop And Mobile)
 ! --------------------------------------------------
 
-youtube.com##ytd-reel-shelf-renderer:has(a[href^="/shorts/"])
-youtube.com###items.yt-horizontal-list-renderer > ytd-reel-item-renderer
-youtube.com##.rich-section-content.fresh-feeds-dismissals
-
-! --------------------------------------------------
-! Shorts — Shelves / Sections (Desktop)
-! --------------------------------------------------
-
-www.youtube.com##ytd-reel-shelf-renderer
-www.youtube.com##ytd-rich-section-renderer:has(ytd-reel-shelf-renderer)
-
-! --------------------------------------------------
-! Shorts — Navigation / UI (Desktop And Mobile)
-! --------------------------------------------------
-
-! Sidebar / guide & Mobile bottom pivot bar (Global)
+! Mobile bottom pivot bar Shorts tab (Standard CSS - No :has needed)
+youtube.com##.pivot-shorts
 youtube.com##.pivot-shorts.pivot-bar-item-tab
-youtube.com##.yt-simple-endpoint[title="Shorts"]
-
-! Sidebar / guide & Mobile bottom pivot bar (Desktop)
-www.youtube.com##ytd-guide-entry-renderer:has(a[title="Shorts"])
-www.youtube.com##ytd-mini-guide-entry-renderer:has(a[title="Shorts"])
-
-! Sidebar / guide & Mobile bottom pivot bar (Mobile)
+m.youtube.com##ytm-pivot-bar-item-renderer:nth-child(2)
 m.youtube.com##ytm-pivot-bar-item-renderer:has(div.pivot-shorts)
 
-! Channel tabs (Desktop)
-www.youtube.com##yt-tab-shape[tab-title="Shorts"]
+! Desktop sidebar / guide Shorts links
+youtube.com##.yt-simple-endpoint[title="Shorts"]
+youtube.com##a[title="Shorts"]
+youtube.com##a[href="/shorts"]
+youtube.com##a[href^="/shorts/"]
+www.youtube.com##ytd-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-mini-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
 
-! Channel tabs (Mobile)
+! Channel tabs (Desktop & Mobile)
+youtube.com##yt-tab-shape[tab-title="Shorts"]
+www.youtube.com##yt-tab-shape[tab-title="Shorts"]
 m.youtube.com##ytm-tab-renderer[tab-title="Shorts"]
 m.youtube.com##a[role="tab"][href$="/shorts"]
 
-! Chips / filters (Desktop)
+! Homepage & Search Filter Chips / Tabs
+youtube.com##yt-chip-cloud-chip-renderer[aria-label="Shorts"]
+youtube.com##yt-chip-cloud-chip-renderer[title="Shorts"]
+youtube.com##ytm-chip-cloud-chip-renderer[aria-label="Shorts"]
+youtube.com##ytm-chip-cloud-chip-renderer[title="Shorts"]
+youtube.com##chip-bar-view-model chip-view-model[aria-label="Shorts"]
+youtube.com##.ytChipShapeHost[aria-label="Shorts"]
 www.youtube.com##yt-chip-cloud-chip-renderer:has([title="Shorts"])
-
-! Chips / filters (Mobile)
 m.youtube.com##ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"])
 
-
 ! --------------------------------------------------
-! Shorts - Trending/Search (Desktop And Mobile)
+! Shorts - Trending/Search (Mobile)
 ! --------------------------------------------------
 
-youtube.com##ytm-reel-shelf-renderer
-m.youtube.com##ytm-reel-shelf-renderer
 m.youtube.com##ytm-search ytm-video-with-context-renderer:has(a[href^="/shorts/"])
 m.youtube.com##ytm-search ytm-reel-shelf-renderer
 
