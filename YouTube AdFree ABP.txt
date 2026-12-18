@@ -1,10 +1,10 @@
 [Adblock Plus 2.0]
-! Title: Remove YouTube Distraction (Soul Browser ABP Edition)
-! Description: Hide shorts, mixes, open app prompts, premium buttons, ads, comments, infinite scroll, and other distractions from YouTube in Soul Browser.
-! Version: 2.0
+! Title: Remove YouTube Ads And Distraction (ABP Edition)
+! Description: Hide shorts, mixes, open app prompts, premium buttons, ads, comments, infinite scroll, and other distractions from YouTube.
+! Version: 2.2
 ! Expires: 4 days
 ! Last Modified Time: December 18, 2026 # 00:02:40 BDT
-! Homepage: https://github.com
+! Homepage: olirahman-bdbn.github.io/AdBlock-List/
 
 ! --------------------------------------------------
 ! Ads (Desktop)
@@ -17,7 +17,6 @@ www.youtube.com##ytd-action-companion-ad-renderer
 www.youtube.com##.ytd-display-ad-renderer
 www.youtube.com###masthead-ad
 
-
 ! --------------------------------------------------
 ! Ads (Mobile)
 ! --------------------------------------------------
@@ -28,9 +27,8 @@ m.youtube.com##ytm-promoted-sparkles-text-search-renderer
 m.youtube.com##ad-slot-renderer
 m.youtube.com##ytm-statement-banner-renderer
 
-
 ! --------------------------------------------------
-! Open App Button & Get Premium Button (Mobile & Desktop)
+! Open App Button & Get Premium Button (Mobile)
 ! --------------------------------------------------
 
 ! Hide "Open App" button on video playing page & top header (Mobile)
@@ -49,26 +47,32 @@ m.youtube.com##a[href^="/premium"]
 www.youtube.com##ytd-guide-entry-renderer:has(a[href^="/premium"])
 www.youtube.com##ytd-compact-link-renderer:has(a[href^="/premium"])
 
-
 ! --------------------------------------------------
-! YouTube Mixes / Auto-Generated Playlists
+! Hide YouTube Mixes / Auto-Generated Playlists (Desktop)
 ! --------------------------------------------------
 
-! Hide Mixes on Home, Search & Watch pages (Mobile & Desktop)
-m.youtube.com##ytm-rich-item-renderer:has(a[href*="list=RD"])
-m.youtube.com##ytm-video-with-context-renderer:has(a[href*="list=RD"])
-m.youtube.com##ytm-compact-video-renderer:has(a[href*="list=RD"])
-m.youtube.com##ytm-compact-radio-renderer
-m.youtube.com##ytm-radio-renderer
+! Hide Mixes on Home, Search & Watch pages
 www.youtube.com##ytd-rich-item-renderer:has(a[href*="list=RD"])
 www.youtube.com##ytd-video-renderer:has(a[href*="list=RD"])
 www.youtube.com##ytd-compact-video-renderer:has(a[href*="list=RD"])
 www.youtube.com##ytd-compact-radio-renderer
 www.youtube.com##ytd-radio-renderer
 
+! --------------------------------------------------
+! Hide YouTube Mixes / Auto-Generated Playlists (Mobile)
+! --------------------------------------------------
+
+! Hide Mixes on Home, Search & Watch pages
+m.youtube.com##ytm-rich-item-renderer:has(a[href*="list=RD"])
+m.youtube.com##ytm-video-with-context-renderer:has(a[href*="list=RD"])
+m.youtube.com##ytm-compact-video-renderer:has(a[href*="list=RD"])
+m.youtube.com##ytm-compact-radio-renderer
+m.youtube.com##ytm-radio-renderer
+
+
 
 ! --------------------------------------------------
-! Shorts — Core (Brave + ABP Enhanced)
+! Block Shorts — Core (Desktop And Mobile)
 ! --------------------------------------------------
 
 ! Main page & global Shorts containers
