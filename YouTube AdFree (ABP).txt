@@ -1,8 +1,8 @@
 [Adblock Plus 2.0]
 ! Title: YouTube AdFree (ABP)
 ! Description: Hide shorts, ads and other distractions from YouTube.
-! Version: 1.5
-! Last modified: 18 Dec 2026 09:13 UTC
+! Version: 1.6
+! Last modified: 18 Dec 2026 09:20 UTC
 ! Expires: 4 days (update frequency)
 ! Homepage: https://github.com
 
@@ -156,17 +156,17 @@ www.youtube.com###chat
 
 
 ! --------------------------------------------------
-! Comments (Desktop)
+! Comments (Kept enabled)
 ! --------------------------------------------------
 
-www.youtube.com###comments
-www.youtube.com###comment-teaser
-www.youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
-www.youtube.com##ytd-comment-thread-renderer:not([timestamp_comment])
-www.youtube.com###author-text
-www.youtube.com###author-thumbnail
-www.youtube.com###replies.ytd-comment-thread-renderer
-www.youtube.com###vote-count-middle.ytd-comment-action-buttons-renderer
+! www.youtube.com###comments
+! www.youtube.com###comment-teaser
+! www.youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
+! www.youtube.com##ytd-comment-thread-renderer:not([timestamp_comment])
+! www.youtube.com###author-text
+! www.youtube.com###author-thumbnail
+! www.youtube.com###replies.ytd-comment-thread-renderer
+! www.youtube.com###vote-count-middle.ytd-comment-action-buttons-renderer
 
 
 ! --------------------------------------------------
@@ -279,4 +279,4 @@ m.youtube.com##.big-shorts-singleton
 m.youtube.com##ytm-reel-shelf-renderer
 m.youtube.com##ytm-search ytd-video-renderer[is_short="true"]
 m.youtube.com##ytm-search ytm-video-with-context-renderer[is_short="true"]
-m.youtube.com##ytm-search ytm-reel-shelf-renderer
+m.youtube.com##ytm-search ytm-reel-shelf-rendererr
