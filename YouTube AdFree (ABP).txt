@@ -30,6 +30,17 @@ youtube.com###items.yt-horizontal-list-renderer > ytd-reel-item-renderer
 youtube.com##.pivot-shorts.pivot-bar-item-tab
 youtube.com##.yt-simple-endpoint[title="Shorts"]
 
+! Mixes & Playlists — Shared (Desktop & Mobile, excluding Watch Later)
+youtube.com##ytd-radio-renderer
+youtube.com##ytd-playlist-renderer:not(:has(a[href*="list=WL"]))
+youtube.com##ytm-radio-renderer
+youtube.com##ytm-compact-radio-renderer
+youtube.com##ytm-playlist-renderer:not(:has(a[href*="list=WL"]))
+youtube.com##ytm-compact-playlist-renderer:not(:has(a[href*="list=WL"]))
+youtube.com##yt-collections-stack:not(:has(a[href*="list=WL"]))
+youtube.com##a[href*="&list="]:not([href*="&list=WL"])
+youtube.com##a[href*="?list="]:not([href*="?list=WL"])
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -78,6 +89,24 @@ www.youtube.com##ytd-grid-video-renderer[is_short]
 
 ! Shorts shelves
 www.youtube.com##ytd-reel-shelf-renderer
+
+! --------------------------------------------------
+! Mixes & Playlists (Desktop, excluding Watch Later)
+! --------------------------------------------------
+
+www.youtube.com##ytd-radio-renderer
+www.youtube.com##ytd-compact-radio-renderer
+www.youtube.com##ytd-playlist-renderer:not(:has(a[href*="list=WL"]))
+www.youtube.com##ytd-compact-playlist-renderer:not(:has(a[href*="list=WL"]))
+www.youtube.com##ytd-grid-playlist-renderer:not(:has(a[href*="list=WL"]))
+www.youtube.com##ytd-rich-item-renderer:has(ytd-radio-renderer)
+www.youtube.com##ytd-rich-item-renderer:has(ytd-playlist-renderer):not(:has(a[href*="list=WL"]))
+www.youtube.com##ytd-rich-item-renderer:has(yt-collections-stack):not(:has(a[href*="list=WL"]))
+www.youtube.com##ytd-rich-item-renderer:has(a[href*="&list="]:not([href*="&list=WL"]))
+www.youtube.com##ytd-rich-item-renderer:has(a[href*="?list="]:not([href*="?list=WL"]))
+www.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"]))
+www.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"]))
+www.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"]))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -273,3 +302,23 @@ m.youtube.com##ytm-reel-shelf-renderer
 m.youtube.com##ytm-search ytd-video-renderer[is_short="true"]
 m.youtube.com##ytm-search ytm-video-with-context-renderer[is_short="true"]
 m.youtube.com##ytm-search ytm-reel-shelf-renderer
+
+! --------------------------------------------------
+! Mixes & Playlists (Mobile, excluding Watch Later)
+! --------------------------------------------------
+
+m.youtube.com##ytm-radio-renderer
+m.youtube.com##ytm-compact-radio-renderer
+m.youtube.com##ytm-playlist-renderer:not(:has(a[href*="list=WL"]))
+m.youtube.com##ytm-compact-playlist-renderer:not(:has(a[href*="list=WL"]))
+m.youtube.com##ytm-rich-item-renderer:has(ytm-radio-renderer)
+m.youtube.com##ytm-rich-item-renderer:has(ytm-playlist-renderer):not(:has(a[href*="list=WL"]))
+m.youtube.com##ytm-rich-item-renderer:has(yt-collections-stack):not(:has(a[href*="list=WL"]))
+m.youtube.com##ytm-rich-item-renderer:has(a[href*="&list="]:not([href*="&list=WL"]))
+m.youtube.com##ytm-rich-item-renderer:has(a[href*="?list="]:not([href*="?list=WL"]))
+m.youtube.com##ytm-video-with-context-renderer:has(yt-collections-stack):not(:has(a[href*="list=WL"]))
+m.youtube.com##ytm-video-with-context-renderer:has(a[href*="&list="]:not([href*="&list=WL"]))
+m.youtube.com##ytm-video-with-context-renderer:has(a[href*="?list="]:not([href*="?list=WL"]))
+m.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"]))
+m.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"]))
+m.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"]))
