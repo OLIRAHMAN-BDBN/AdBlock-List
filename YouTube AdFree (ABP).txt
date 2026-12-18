@@ -1,6 +1,6 @@
 [Adblock Plus 2.0]
-! Title: Remove YouTube Distraction (ABP)
-! Description: Hide shorts, ads, comments, infinite scroll, and other distractions from YouTube.
+! Title: YouTube AdFree (ABP)
+! Description: Hide shorts, ads, and other distractions from YouTube.
 ! Version: 1.4
 ! Last Modified Time: December 18, 2026 # 15:08:57 BDT
 ! Expires: 4 days (update frequency)
