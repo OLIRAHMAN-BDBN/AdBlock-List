@@ -86,6 +86,30 @@ youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(
 youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
 youtube.com#?#yt-lockup-view-model:-abp-has(span:-abp-contains(/\bpremieres\b/i))
 
+! Hide Playables (Mini-Games) — Shared (Desktop & Mobile)
+youtube.com##a[href^="/playables"]
+youtube.com##a[href*="/playables"]
+youtube.com##ytd-mini-game-card-view-model
+youtube.com##ytm-mini-game-card-view-model
+youtube.com##yt-mini-game-card-view-model
+youtube.com##.ytMiniGameCardViewModelHost
+youtube.com##.ytwMiniGameCardViewModelHost
+youtube.com#?#ytd-rich-section-renderer:-abp-has(#title:-abp-contains(/\bPlayables\b/i))
+youtube.com#?#ytm-rich-section-renderer:-abp-has(.rich-shelf-title:-abp-contains(/\bPlayables\b/i))
+youtube.com#?#grid-shelf-view-model:-abp-has(h2:-abp-contains(/\bPlayables\b/i))
+
+! Hide Community Posts — Shared (Desktop & Mobile)
+youtube.com##ytd-backstage-post-thread-renderer
+youtube.com##ytd-backstage-post-renderer
+youtube.com##ytm-backstage-post-thread-renderer
+youtube.com##ytm-backstage-post-renderer
+youtube.com##ytd-post-renderer
+youtube.com##ytm-post-renderer
+youtube.com##a[href*="/post/"]
+youtube.com##a[href*="/community"]
+youtube.com#?#ytd-rich-section-renderer:-abp-has(#title:-abp-contains(/\b(Posts|Latest posts)\b/i))
+youtube.com#?#ytm-rich-section-renderer:-abp-has(.rich-shelf-title:-abp-contains(/\b(Posts|Latest posts)\b/i))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -235,7 +259,8 @@ www.youtube.com###masthead ytd-button-renderer:has(button[aria-label*="App"])
 www.youtube.com##ytd-masthead ytd-button-renderer:has(a[href*="intent://"])
 www.youtube.com##ytd-popup-container ytd-upsell-dialog-renderer
 
-oming Videos (Desktop)
+! --------------------------------------------------
+! Hide Premiere & Upcoming Videos (Desktop)
 ! --------------------------------------------------
 
 ! -- Standard CSS Selectors (Badge & Overlay Attributes) --
@@ -259,6 +284,31 @@ youtube.com#?#ytd-grid-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp
 youtube.com#?#ytd-grid-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
 youtube.com#?#ytd-compact-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
 youtube.com#?#ytd-compact-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
+
+! --------------------------------------------------
+! Hide Playables (Mini-Games) (Desktop)
+! --------------------------------------------------
+youtube.com##ytd-rich-section-renderer:has(a[href^="/playables"])
+youtube.com##ytd-rich-item-renderer:has(a[href^="/playables"])
+youtube.com##ytd-shelf-renderer:has(a[href^="/playables"])
+youtube.com##ytd-guide-entry-renderer:has(a[href^="/playables"])
+youtube.com##ytd-mini-guide-entry-renderer:has(a[href^="/playables"])
+youtube.com##ytd-rich-section-renderer:has(ytd-mini-game-card-view-model)
+youtube.com##ytd-rich-section-renderer:has(.ytMiniGameCardViewModelHost)
+youtube.com#?#ytd-rich-section-renderer:-abp-has(span:-abp-contains(/^Playables$/i))
+youtube.com#?#ytd-shelf-renderer:-abp-has(span:-abp-contains(/^Playables$/i))
+
+! --------------------------------------------------
+! Hide Community Posts (Desktop)
+! --------------------------------------------------
+youtube.com##ytd-rich-section-renderer:has(ytd-backstage-post-thread-renderer)
+youtube.com##ytd-rich-section-renderer:has(ytd-post-renderer)
+youtube.com##ytd-rich-item-renderer:has(ytd-backstage-post-thread-renderer)
+youtube.com##ytd-rich-item-renderer:has(ytd-post-renderer)
+youtube.com##ytd-item-section-renderer:has(ytd-backstage-post-thread-renderer)
+youtube.com##ytd-shelf-renderer:has(ytd-backstage-post-thread-renderer)
+youtube.com##yt-tab-shape[tab-title="Posts"]
+youtube.com##yt-tab-shape[tab-title="Community"]
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -629,3 +679,38 @@ youtube.com##ytm-compact-video-renderer:has([overlay-style="UPCOMING"])
 youtube.com##ytm-compact-video-renderer:has([data-style="UPCOMING"])
 youtube.com##ytm-compact-video-renderer:has([aria-label*="Premiere"])
 youtube.com##ytm-compact-video-renderer:has([aria-label*="Premiered"])
+
+! --------------------------------------------------
+! Hide Playables (Mini-Games) (Mobile & Soul Browser)
+! --------------------------------------------------
+youtube.com##ytm-rich-section-renderer:has(a[href^="/playables"])
+youtube.com##ytm-rich-item-renderer:has(a[href^="/playables"])
+youtube.com##ytm-item-section-renderer:has(a[href^="/playables"])
+youtube.com##ytm-shelf-renderer:has(a[href^="/playables"])
+youtube.com##ytm-rich-section-renderer:has(ytm-mini-game-card-view-model)
+youtube.com##ytm-rich-section-renderer:has(.ytwMiniGameCardViewModelHost)
+youtube.com##ytm-compact-link-renderer:has(a[href^="/playables"])
+youtube.com#?#ytm-rich-section-renderer:-abp-has(span:-abp-contains(/^Playables$/i))
+youtube.com#?#ytm-item-section-renderer:-abp-has(span:-abp-contains(/^Playables$/i))
+
+! --------------------------------------------------
+! Hide Community Posts (Mobile & Soul Browser)
+! --------------------------------------------------
+youtube.com##ytm-rich-section-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-rich-section-renderer:has(ytm-post-renderer)
+youtube.com##ytm-rich-item-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-rich-item-renderer:has(ytm-post-renderer)
+youtube.com##ytm-item-section-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-item-section-renderer:has(ytm-post-renderer)
+youtube.com##ytm-shelf-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##yt-tab-shape[tab-title="Posts"]
+youtube.com##yt-tab-shape[tab-title="Community"]
+youtube.com##a[role="tab"][href$="/posts"]
+youtube.com##a[role="tab"][href$="/community"]
+
+! Additional Modern Mobile View-Model Containers (Soul Browser)
+youtube.com##grid-shelf-view-model:has(a[href*="/playables"])
+youtube.com##grid-shelf-view-model:has(.ytwMiniGameCardViewModelHost)
+youtube.com##ytm-rich-section-renderer:has(a[href*="/post/"])
+youtube.com##ytm-rich-item-renderer:has(a[href*="/post/"])
+youtube.com##ytm-item-section-renderer:has(a[href*="/post/"])
