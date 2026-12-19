@@ -463,3 +463,14 @@ youtube.com#?#ytm-video-with-context-renderer:-abp-has(ytm-thumbnail-overlay-tim
 youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 youtube.com#?#ytm-compact-video-renderer:-abp-has(ytm-thumbnail-overlay-time-status-renderer:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 youtube.com#?#ytm-playlist-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
+! --------------------------------------------------
+! Hide "Open App" Button & Banners (Mobile)
+! --------------------------------------------------
+m.youtube.com##ytm-mobile-topbar-renderer .mobile-topbar-header-content button[aria-label*="Open App"]
+m.youtube.com##ytm-mobile-topbar-renderer .mobile-topbar-header-content a[href*="intent://"]
+m.youtube.com##ytm-mobile-topbar-renderer ytm-button-renderer:has(a[href*="applinks"])
+m.youtube.com##ytm-mobile-topbar-renderer ytm-button-renderer:has(button[aria-label*="App"])
+m.youtube.com##.mobile-topbar-header-content > ytm-button-renderer
+m.youtube.com##ytm-mealbar-promo-renderer
+m.youtube.com##ytm-upsell-dialog-renderer
