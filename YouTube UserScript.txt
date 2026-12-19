@@ -2,7 +2,7 @@
 // @name         YouTube Filter: Hide AI & Under 5 Min (Soul Browser)
 // @version      1.0
 // @description  Hides YouTube videos with "AI" in title/channel/metadata and videos under 5 minutes
-// @match        *://*about:sanitized*
+ // @match        *://*about:sanitized*
 // @run-at       document-idle
 // ==/UserScript==
 
