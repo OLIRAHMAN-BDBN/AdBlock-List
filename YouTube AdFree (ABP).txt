@@ -42,6 +42,17 @@ youtube.com##yt-collections-stack:not(:has(a[href*="list=WL"], a[href*="list=LL"
 youtube.com##a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"])
 youtube.com##a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"])
 
+! Hide Empty Playlist & Three-Dots Rows — Shared (Desktop & Mobile)
+youtube.com##ytm-compact-playlist-renderer
+youtube.com##ytm-playlist-renderer
+youtube.com##ytd-compact-playlist-renderer
+youtube.com##ytd-playlist-renderer
+youtube.com##ytd-grid-playlist-renderer
+youtube.com##yt-lockup-view-model:has(yt-collections-stack)
+youtube.com##yt-lockup-view-model:has(a[href*="list="])
+youtube.com##ytm-item-section-renderer:has(ytm-compact-playlist-renderer)
+youtube.com##ytm-shelf-renderer:has(ytm-compact-playlist-renderer)
+
 ! Hashtags — Shared (Desktop & Mobile, including inl
 ine metadata row)
 youtube.com##a[href*="/hashtag/"]
@@ -243,6 +254,15 @@ www.youtube.com##ytd-rich-item-renderer:has(a[href*="?list="]:not([href*="?list=
 www.youtube.com##yt-lockup-view-model:has(yt-collections-stack):not(:has(a[href*="list=WL"], a[href*="list=LL"]))
 www.youtube.com##yt-lockup-view-model:has(a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"]))
 www.youtube.com##yt-lockup-view-model:has(a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"]))
+
+! --------------------------------------------------
+! Hide Empty Playlist & Three-Dots Rows (Desktop)
+! --------------------------------------------------
+
+youtube.com##ytd-shelf-renderer:has(ytd-compact-playlist-renderer)
+youtube.com##ytd-shelf-renderer:has(ytd-grid-playlist-renderer)
+youtube.com##ytd-rich-section-renderer:has(yt-collections-stack)
+youtube.com##ytd-rich-item-renderer:has(yt-lockup-view-model:empty)
 
 ! --------------------------------------------------
 ! Hashtags (Desktop)
@@ -1061,3 +1081,22 @@ youtube.com##yt-tab-shape[tab-title="Membership"]
 youtube.com##yt-tab-shape[tab-title="Members"]
 youtube.com##yt-tab-shape[tab-title="Channels"]
 youtube.com##yt-tab-shape[tab-title="About"]
+
+! --------------------------------------------------
+! Hide Empty Playlist & Three-Dots Rows (Mobile)
+! --------------------------------------------------
+youtube.com##ytm-compact-playlist-renderer
+youtube.com##ytm-playlist-renderer
+youtube.com##ytm-shelf-renderer:has(ytm-compact-playlist-renderer)
+youtube.com##ytm-item-section-renderer:has(ytm-compact-playlist-renderer)
+youtube.com##ytm-channel-featured-pick-renderer
+
+! --------------------------------------------------
+! Hide Empty Playlist & Three-Dots Rows (Soul Browser Mobile)
+! --------------------------------------------------
+youtube.com##ytm-compact-playlist-renderer
+youtube.com##ytm-playlist-renderer
+youtube.com##yt-lockup-view-model.ytLockupViewModelHost:has(yt-collections-stack)
+youtube.com##yt-lockup-view-model.ytLockupViewModelHost:has(a[href*="list="])
+youtube.com##ytm-shelf-renderer:has(yt-collections-stack)
+youtube.com##ytm-item-section-renderer:has(yt-collections-stack)
