@@ -131,6 +131,21 @@ youtube.com##yt-button-shape:has(button[aria-label*="Join this channel"])
 youtube.com#?#yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
 youtube.com#?#yt-button-shape:-abp-has(span:-abp-contains(/^Join$/i))
 
+! Hide Extra Channel Tabs (Keep Only Home, Videos, Live & Search) — Shared
+youtube.com##yt-tab-shape:not([tab-title="Home"]):not([tab-title="Videos"]):not([tab-title="Live"]):not([tab-title="Search"]):not([aria-label*="Search"])
+youtube.com##yt-tab-shape[tab-title="Shorts"]
+youtube.com##yt-tab-shape[tab-title="Playlists"]
+youtube.com##yt-tab-shape[tab-title="Releases"]
+youtube.com##yt-tab-shape[tab-title="Podcasts"]
+youtube.com##yt-tab-shape[tab-title="Courses"]
+youtube.com##yt-tab-shape[tab-title="Store"]
+youtube.com##yt-tab-shape[tab-title="Posts"]
+youtube.com##yt-tab-shape[tab-title="Community"]
+youtube.com##yt-tab-shape[tab-title="Membership"]
+youtube.com##yt-tab-shape[tab-title="Members"]
+youtube.com##yt-tab-shape[tab-title="Channels"]
+youtube.com##yt-tab-shape[tab-title="About"]
+
 ! Hide Community Posts — Shared (Desktop & Mobile)
 youtube.com##ytd-backstage-post-thread-renderer
 youtube.com##ytd-backstage-post-renderer
@@ -146,6 +161,21 @@ youtube.com##a[href*="/community"]
 youtube.com#?#ytd-rich-section-renderer:-abp-has(#title:-abp-contains(/\b(Posts|Latest posts|Community posts|From .* community)\b/i))
 youtube.com#?#ytm-rich-section-renderer:-abp-has(.rich-shelf-title:-abp-contains(/\b(Posts|Latest posts|Community posts)\b/i))
 youtube.com#?#grid-shelf-view-model:-abp-has(h2:-abp-contains(/\b(Posts|Latest posts|Community posts)\b/i))
+
+! Hide Extra Channel Tabs (Keep Only Home, Videos, Live & Search) — Shared
+youtube.com##yt-tab-shape:not([tab-title="Home"]):not([tab-title="Videos"]):not([tab-title="Live"]):not([tab-title="Search"]):not([aria-label*="Search"])
+youtube.com##yt-tab-shape[tab-title="Shorts"]
+youtube.com##yt-tab-shape[tab-title="Playlists"]
+youtube.com##yt-tab-shape[tab-title="Releases"]
+youtube.com##yt-tab-shape[tab-title="Podcasts"]
+youtube.com##yt-tab-shape[tab-title="Courses"]
+youtube.com##yt-tab-shape[tab-title="Store"]
+youtube.com##yt-tab-shape[tab-title="Posts"]
+youtube.com##yt-tab-shape[tab-title="Community"]
+youtube.com##yt-tab-shape[tab-title="Membership"]
+youtube.com##yt-tab-shape[tab-title="Members"]
+youtube.com##yt-tab-shape[tab-title="Channels"]
+youtube.com##yt-tab-shape[tab-title="About"]
 
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
@@ -432,6 +462,14 @@ youtube.com##ytd-channel-renderer #sponsor-button
 youtube.com##yt-page-header-view-model yt-button-view-model:has(button[aria-label*="Join"])
 youtube.com##yt-flexible-actions-view-model yt-button-view-model:has(button[aria-label*="Join"])
 youtube.com#?#yt-flexible-actions-view-model yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
+
+! --------------------------------------------------
+! Channel Tabs — Keep Only Home, Videos, Live & Search (Desktop)
+! --------------------------------------------------
+www.youtube.com##yt-tab-group-shape yt-tab-shape:not([tab-title="Home"]):not([tab-title="Videos"]):not([tab-title="Live"]):not([tab-title="Search"]):not([aria-label*="Search"])
+www.youtube.com##yt-tab-group-shape #expandable-tab
+www.youtube.com##yt-tab-group-shape ytd-expandable-tab-renderer
+www.youtube.com##tp-yt-paper-tab:not(:has-text(/^(Home|Videos|Live|Search)$/i))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -989,3 +1027,37 @@ youtube.com##ytm-item-section-renderer:has(a[href*="/post/"])
 youtube.com##grid-shelf-view-model:has(a[href*="/post/"])
 youtube.com##yt-tab-shape[tab-title="Posts"]
 youtube.com##yt-tab-shape[tab-title="Community"]
+
+! --------------------------------------------------
+! Channel Tabs — Keep Only Home, Videos, Live & Search (Mobile)
+! --------------------------------------------------
+youtube.com##ytm-tab-bar-renderer a[role="tab"]:not([href$="/featured"]):not([href$="/videos"]):not([href$="/streams"]):not([href*="/search"]):not([href^="/@"]):not([href^="/channel/"]):not([href^="/c/"]):not([href^="/user/"])
+youtube.com##a[role="tab"][href$="/shorts"]
+youtube.com##a[role="tab"][href$="/playlists"]
+youtube.com##a[role="tab"][href$="/releases"]
+youtube.com##a[role="tab"][href$="/podcasts"]
+youtube.com##a[role="tab"][href$="/courses"]
+youtube.com##a[role="tab"][href$="/store"]
+youtube.com##a[role="tab"][href$="/posts"]
+youtube.com##a[role="tab"][href$="/community"]
+youtube.com##a[role="tab"][href$="/membership"]
+youtube.com##a[role="tab"][href$="/members"]
+youtube.com##a[role="tab"][href$="/channels"]
+youtube.com##a[role="tab"][href$="/about"]
+
+! --------------------------------------------------
+! Channel Tabs — Keep Only Home, Videos, Live & Search (Soul Browser Mobile)
+! --------------------------------------------------
+youtube.com##yt-tab-shape:not([tab-title="Home"]):not([tab-title="Videos"]):not([tab-title="Live"]):not([tab-title="Search"]):not([aria-label*="Search"])
+youtube.com##yt-tab-shape[tab-title="Shorts"]
+youtube.com##yt-tab-shape[tab-title="Playlists"]
+youtube.com##yt-tab-shape[tab-title="Releases"]
+youtube.com##yt-tab-shape[tab-title="Podcasts"]
+youtube.com##yt-tab-shape[tab-title="Courses"]
+youtube.com##yt-tab-shape[tab-title="Store"]
+youtube.com##yt-tab-shape[tab-title="Posts"]
+youtube.com##yt-tab-shape[tab-title="Community"]
+youtube.com##yt-tab-shape[tab-title="Membership"]
+youtube.com##yt-tab-shape[tab-title="Members"]
+youtube.com##yt-tab-shape[tab-title="Channels"]
+youtube.com##yt-tab-shape[tab-title="About"]
