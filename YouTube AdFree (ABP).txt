@@ -523,3 +523,15 @@ m.youtube.com##ytm-statement-banner-renderer
 m.youtube.com##ytm-promo-panel-renderer
 m.youtube.com##.ytwPromoPanelRendererHost
 m.youtube.com##.ytwStatementBannerRendererHost
+
+! --------------------------------------------------
+! Hide "Get Premium" Button Pill Next to "View channel" (Soul Browser Mobile)
+! --------------------------------------------------
+
+youtube.com##yt-flexible-actions-view-model > div:nth-child(2)
+youtube.com##yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction:nth-child(2)
+youtube.com##yt-profile-header-view-model yt-button-view-model:nth-of-type(2)
+youtube.com##ytm-profile-header-renderer yt-button-view-model:nth-of-type(2)
+youtube.com##.ytProfileHeaderViewModelHost yt-flexible-actions-view-model > :nth-child(2)
+youtube.com##ytm-browse a[href*="/premium"]
+youtube.com##ytm-browse button[aria-label*="Premium"]
