@@ -507,3 +507,19 @@ youtube.com##ytm-compact-link-renderer:has(a[href*="/premium"])
 youtube.com##ytm-item-section-renderer:has(a[href*="/premium"])
 youtube.com##ytm-statement-banner-renderer
 youtube.com##ytm-promo-panel-renderer
+
+! --------------------------------------------------
+! Hide "Get Premium" Box & Chip on Me / You Page (Soul Browser Mobile)
+! --------------------------------------------------
+
+m.youtube.com##ytm-mobile-topbar-renderer a[href*="premium"]
+m.youtube.com##ytm-mobile-topbar-renderer button[aria-label*="Premium"]
+m.youtube.com##ytm-account-header-renderer a[href*="premium"]
+m.youtube.com##ytm-account-header-renderer button[aria-label*="Premium"]
+m.youtube.com##ytm-account-header-renderer yt-button-view-model:last-child
+m.youtube.com##ytm-account-header-renderer ytm-chip-cloud-chip-renderer:last-child
+m.youtube.com##ytm-account-header-renderer .ytChipShapeButtonReset:last-child
+m.youtube.com##ytm-statement-banner-renderer
+m.youtube.com##ytm-promo-panel-renderer
+m.youtube.com##.ytwPromoPanelRendererHost
+m.youtube.com##.ytwStatementBannerRendererHost
