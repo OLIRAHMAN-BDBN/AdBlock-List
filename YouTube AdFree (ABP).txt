@@ -131,6 +131,22 @@ youtube.com##yt-button-shape:has(button[aria-label*="Join this channel"])
 youtube.com#?#yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
 youtube.com#?#yt-button-shape:-abp-has(span:-abp-contains(/^Join$/i))
 
+! Hide Community Posts — Shared (Desktop & Mobile)
+youtube.com##ytd-backstage-post-thread-renderer
+youtube.com##ytd-backstage-post-renderer
+youtube.com##ytm-backstage-post-thread-renderer
+youtube.com##ytm-backstage-post-renderer
+youtube.com##ytd-post-renderer
+youtube.com##ytm-post-renderer
+youtube.com##yt-post-card-view-model
+youtube.com##.ytPostCardViewModelHost
+youtube.com##.ytwBackstagePostThreadRendererHost
+youtube.com##a[href*="/post/"]
+youtube.com##a[href*="/community"]
+youtube.com#?#ytd-rich-section-renderer:-abp-has(#title:-abp-contains(/\b(Posts|Latest posts|Community posts|From .* community)\b/i))
+youtube.com#?#ytm-rich-section-renderer:-abp-has(.rich-shelf-title:-abp-contains(/\b(Posts|Latest posts|Community posts)\b/i))
+youtube.com#?#grid-shelf-view-model:-abp-has(h2:-abp-contains(/\b(Posts|Latest posts|Community posts)\b/i))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -947,3 +963,29 @@ youtube.com##ytm-profile-header-renderer yt-button-view-model:has(button[aria-la
 youtube.com##yt-profile-header-view-model yt-button-view-model:has(button[aria-label*="Join"])
 youtube.com##.ytProfileHeaderViewModelHost yt-flexible-actions-view-model yt-button-view-model:has(button[aria-label*="Join"])
 youtube.com#?#yt-profile-header-view-model yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
+
+! --------------------------------------------------
+! Hide Community Posts (Mobile)
+! --------------------------------------------------
+youtube.com##ytm-rich-section-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-rich-section-renderer:has(ytm-post-renderer)
+youtube.com##ytm-rich-item-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-rich-item-renderer:has(ytm-post-renderer)
+youtube.com##ytm-item-section-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-item-section-renderer:has(ytm-post-renderer)
+youtube.com##ytm-shelf-renderer:has(ytm-backstage-post-thread-renderer)
+youtube.com##ytm-shelf-renderer:has(ytm-post-renderer)
+youtube.com##a[role="tab"][href$="/posts"]
+youtube.com##a[role="tab"][href$="/community"]
+
+! --------------------------------------------------
+! Hide Community Posts (Soul Browser Mobile)
+! --------------------------------------------------
+youtube.com##ytm-rich-section-renderer:has(yt-post-card-view-model)
+youtube.com##ytm-rich-item-renderer:has(yt-post-card-view-model)
+youtube.com##ytm-rich-section-renderer:has(a[href*="/post/"])
+youtube.com##ytm-rich-item-renderer:has(a[href*="/post/"])
+youtube.com##ytm-item-section-renderer:has(a[href*="/post/"])
+youtube.com##grid-shelf-view-model:has(a[href*="/post/"])
+youtube.com##yt-tab-shape[tab-title="Posts"]
+youtube.com##yt-tab-shape[tab-title="Community"]
