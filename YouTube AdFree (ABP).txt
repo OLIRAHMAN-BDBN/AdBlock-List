@@ -495,3 +495,15 @@ m.youtube.com##ytm-mobile-topbar-renderer ytm-button-renderer:has(button[aria-la
 m.youtube.com##.mobile-topbar-header-content > ytm-button-renderer
 m.youtube.com##ytm-mealbar-promo-renderer
 m.youtube.com##ytm-upsell-dialog-renderer
+
+! --------------------------------------------------
+! Hide "Get Premium" Box on Me / Library Header (Mobile)
+! --------------------------------------------------
+
+youtube.com##ytm-mobile-topbar-renderer a[href*="/premium"]
+youtube.com##ytm-mobile-topbar-renderer button[aria-label*="Premium"]
+youtube.com##ytm-account-item-section-renderer:has(a[href*="/premium"])
+youtube.com##ytm-compact-link-renderer:has(a[href*="/premium"])
+youtube.com##ytm-item-section-renderer:has(a[href*="/premium"])
+youtube.com##ytm-statement-banner-renderer
+youtube.com##ytm-promo-panel-renderer
