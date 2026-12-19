@@ -42,7 +42,8 @@ youtube.com##yt-collections-stack:not(:has(a[href*="list=WL"], a[href*="list=LL"
 youtube.com##a[href*="&list="]:not([href*="&list=WL"], [href*="&list=LL"])
 youtube.com##a[href*="?list="]:not([href*="?list=WL"], [href*="?list=LL"])
 
-! Hashtags — Shared (Desktop & Mobile, including inline metadata row)
+! Hashtags — Shared (Desktop & Mobile, including inl
+ine metadata row)
 youtube.com##a[href*="/hashtag/"]
 youtube.com##span.yt-core-attributed-string--link-inherit-color:has(a[href*="/hashtag/"])
 youtube.com##span:has(> a[href*="/hashtag/"])
@@ -83,7 +84,7 @@ youtube.com##yt-lockup-view-model:has([aria-label*="Premiere"])
 youtube.com##yt-lockup-view-model:has([aria-label*="Premieres"])
 youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
 youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
-youtube.com#?#yt-lockup-view-model:-abp-has(span:-abp-contains(/\
+youtube.com#?#yt-lockup-view-model:-abp-has(span:-abp-contains(/\bpremieres\b/i))
 
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
@@ -234,17 +235,7 @@ www.youtube.com###masthead ytd-button-renderer:has(button[aria-label*="App"])
 www.youtube.com##ytd-masthead ytd-button-renderer:has(a[href*="intent://"])
 www.youtube.com##ytd-popup-container ytd-upsell-dialog-renderer
 
-! --------------------------------------------------
-! Hide "Get Premium" Box & Links (Desktop)
-! --------------------------------------------------
-
-www.youtube.com##ytd-guide-entry-renderer:has(a[href*="/premium"])
-www.youtube.com##ytd-compact-link-renderer:has(a[href*="/premium"])
-www.youtube.com##ytd-statement-banner-renderer
-www.youtube.com###masthead a[href*="/premium"]
-
-! --------------------------------------------------
-! Hide Premiere & Upcoming Videos (Desktop)
+oming Videos (Desktop)
 ! --------------------------------------------------
 
 ! -- Standard CSS Selectors (Badge & Overlay Attributes) --
@@ -267,7 +258,7 @@ youtube.com#?#ytd-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremie
 youtube.com#?#ytd-grid-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
 youtube.com#?#ytd-grid-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
 youtube.com#?#ytd-compact-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
-youtube.com#?#ytd-compact-video-renderer:-abp-has(#metadata-line:-abp-
+youtube.com#?#ytd-compact-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
