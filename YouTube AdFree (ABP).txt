@@ -50,6 +50,11 @@ youtube.com##span:has(> a[href*="/hashtag/"])
 ! AI Keyword in Video Cards — Shared (uBlock Origin / AdGuard / ABP Extended)
 youtube.com##yt-lockup-view-model:has-text(/\bAI\b/i)
 
+! Hide AI-Generated And AI-Related Videos
+youtube.com#?#yt-lockup-view-model:-abp-has(a.yt-lockup-metadata-view-model-wiz__title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+youtube.com#?#ytd-rich-item-renderer:-abp-has(badge-shape:-abp-contains(/altered or synthetic/i))
+youtube.com#?#ytd-video-renderer:-abp-has(badge-shape:-abp-contains(/altered or synthetic/i))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -147,6 +152,25 @@ https://youtube.com##ytd-compact-video-renderer:has-text(/\bAI\b/i)
 https://youtube.com##ytd-grid-video-renderer:has-text(/\bAI\b/i)
 https://youtube.com##ytd-playlist-video-renderer:has-text(/\bAI\b/i)
 https://youtube.com##ytd-playlist-panel-video-renderer:has-text(/\bAI\b/i)
+
+! --------------------------------------------------
+! Hide AI-Generated And AI-Related Videos ( Desktop)
+! --------------------------------------------------
+
+! -- Homepage, Subscriptions & Channel Grids --
+www.youtube.com#?#ytd-rich-item-renderer:-abp-has(#video-title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+www.youtube.com#?#ytd-grid-video-renderer:-abp-has(#video-title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+
+! -- Search Results & Channel Videos --
+www.youtube.com#?#ytd-video-renderer:-abp-has(#video-title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+www.youtube.com#?#ytd-video-renderer:-abp-has(.metadata-snippet-text:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|ai generated)\b/i))
+
+! -- Watch Page Up Next / Sidebar --
+www.youtube.com#?#ytd-compact-video-renderer:-abp-has(#video-title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+
+! -- Shorts Shelves --
+www.youtube.com#?#ytd-reel-item-renderer:-abp-has(#video-title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|ai generated)\b/i))
+www.youtube.com#?#ytm-shorts-lockup-view-model:-abp-has(h3:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|ai generated)\b/i))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -392,3 +416,12 @@ https://youtube.com##ytm-rich-item-renderer:has-text(/\bAI\b/i)
 https://youtube.com##ytm-video-with-context-renderer:has-text(/\bAI\b/i)
 https://youtube.com##ytm-compact-video-renderer:has-text(/\bAI\b/i)
 https://youtube.com##ytm-playlist-video-renderer:has-text(/\bAI\b/i)
+
+! --------------------------------------------------
+! Hide AI-Generated And AI-Related Videos ( Mobile)
+! --------------------------------------------------
+! -- Homepage, Search & Up Next --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.media-item-headline:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.media-item-headline:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.compact-media-item-headline:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(badge-shape:-abp-contains(/altered or synthetic/i))
