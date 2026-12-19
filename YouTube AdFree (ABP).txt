@@ -124,6 +124,13 @@ youtube.com##yt-lockup-view-model:has([aria-label*="Members first"])
 youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
 youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
 
+! Hide "Join" Membership Button — Shared (Desktop & Mobile)
+youtube.com##button[aria-label*="Join this channel"]
+youtube.com##yt-button-view-model:has(button[aria-label*="Join this channel"])
+youtube.com##yt-button-shape:has(button[aria-label*="Join this channel"])
+youtube.com#?#yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
+youtube.com#?#yt-button-shape:-abp-has(span:-abp-contains(/^Join$/i))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -391,6 +398,24 @@ youtube.com##ytd-rich-section-renderer:has(.badge-style-type-members-only)
 youtube.com##ytd-shelf-renderer:has(.badge-style-type-members-only)
 youtube.com##yt-tab-shape[tab-title="Membership"]
 youtube.com##yt-tab-shape[tab-title="Members"]
+
+! --------------------------------------------------
+! Hide "Join" Membership Button (Desktop)
+! --------------------------------------------------
+
+! -- Watch Page (Under Videos) --
+youtube.com###sponsor-button
+youtube.com##ytd-watch-metadata #sponsor-button
+youtube.com##ytd-video-owner-renderer #sponsor-button
+youtube.com##ytd-button-renderer:has(button[aria-label*="Join this channel"])
+youtube.com#?#ytd-watch-metadata ytd-button-renderer:-abp-has(span:-abp-contains(/^Join$/i))
+
+! -- Channel Pages & Search Results --
+youtube.com##ytd-c4-tabbed-header-renderer #sponsor-button
+youtube.com##ytd-channel-renderer #sponsor-button
+youtube.com##yt-page-header-view-model yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com##yt-flexible-actions-view-model yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com#?#yt-flexible-actions-view-model yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -895,3 +920,30 @@ youtube.com#?#ytm-video-with-context-renderer:-abp-has(.ytBadgeShapeText:-abp-co
 youtube.com#?#ytm-video-with-context-renderer:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
 youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
 youtube.com#?#ytm-compact-video-renderer:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
+
+! --------------------------------------------------
+! Hide "Join" Membership Button (Mobile)
+! --------------------------------------------------
+
+! -- Watch Page (Under Videos) --
+youtube.com##ytm-slim-owner-renderer button[aria-label*="Join"]
+youtube.com##ytm-slim-video-metadata-section-renderer button[aria-label*="Join"]
+youtube.com##ytm-slim-video-metadata-section-renderer ytm-button-renderer:has(button[aria-label*="Join"])
+youtube.com#?#ytm-slim-owner-renderer ytm-button-renderer:-abp-has(span:-abp-contains(/^Join$/i))
+
+! -- Channel Pages & Search Results --
+youtube.com##ytm-channel-renderer button[aria-label*="Join"]
+youtube.com##ytm-c4-tabbed-header-renderer button[aria-label*="Join"]
+youtube.com#?#ytm-c4-tabbed-header-renderer ytm-button-renderer:-abp-has(span:-abp-contains(/^Join$/i))
+
+! --------------------------------------------------
+! Hide "Join" Membership Button (Soul Browser Mobile)
+! --------------------------------------------------
+
+! -- Watch Page & Channel Header View-Models --
+youtube.com##ytm-slim-owner-renderer yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com##.ytSlimOwnerRendererHost yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com##ytm-profile-header-renderer yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com##yt-profile-header-view-model yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com##.ytProfileHeaderViewModelHost yt-flexible-actions-view-model yt-button-view-model:has(button[aria-label*="Join"])
+youtube.com#?#yt-profile-header-view-model yt-button-view-model:-abp-has(span:-abp-contains(/^Join$/i))
