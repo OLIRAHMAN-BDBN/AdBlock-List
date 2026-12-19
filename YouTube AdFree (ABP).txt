@@ -2,7 +2,7 @@
 ! Title: YouTube AdFree (ABP)
 ! Description: Hide shorts, ads and other distractions from YouTube.
 ! Version: 1.7
-! Last modified: 18 Dec 2026 09:27 UTC
+! Last Modified Time: December 19, 2026 08:15:27 BDT
 ! Expires: 4 days (update frequency)
 ! Homepage: olirahman-bdbn.github.io/AdBlock-List/
 
