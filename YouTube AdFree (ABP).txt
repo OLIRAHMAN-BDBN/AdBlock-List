@@ -110,6 +110,13 @@ youtube.com##a[href*="/community"]
 youtube.com#?#ytd-rich-section-renderer:-abp-has(#title:-abp-contains(/\b(Posts|Latest posts)\b/i))
 youtube.com#?#ytm-rich-section-renderer:-abp-has(.rich-shelf-title:-abp-contains(/\b(Posts|Latest posts)\b/i))
 
+! Hide Watched Videos — Shared (Desktop & Mobile)
+youtube.com##yt-lockup-view-model:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##yt-lockup-view-model:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment)
+youtube.com##yt-lockup-view-model:has(#progress)
+youtube.com#?#yt-lockup-view-model:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com#?#yt-lockup-view-model:-abp-has(yt-thumbnail-overlay-progress-bar-view-model)
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -309,6 +316,37 @@ youtube.com##ytd-item-section-renderer:has(ytd-backstage-post-thread-renderer)
 youtube.com##ytd-shelf-renderer:has(ytd-backstage-post-thread-renderer)
 youtube.com##yt-tab-shape[tab-title="Posts"]
 youtube.com##yt-tab-shape[tab-title="Community"]
+
+! --------------------------------------------------
+! Hide Watched Videos (Desktop)
+! --------------------------------------------------
+
+! -- Homepage, Subscriptions & Channel Grids --
+youtube.com##ytd-rich-item-renderer:has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytd-rich-item-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytd-rich-item-renderer:has(#progress)
+youtube.com##ytd-grid-video-renderer:has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytd-grid-video-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytd-grid-video-renderer:has(#progress)
+
+! -- Search Results & Channel Videos --
+youtube.com##ytd-video-renderer:has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytd-video-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytd-video-renderer:has(#progress)
+
+! -- Watch Page Up Next / Sidebar & Playlists --
+youtube.com##ytd-compact-video-renderer:has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytd-compact-video-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytd-compact-video-renderer:has(#progress)
+youtube.com##ytd-playlist-video-renderer:has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytd-playlist-panel-video-renderer:has(ytd-thumbnail-overlay-resume-playback-renderer)
+
+! -- ABP Extended Selectors (Desktop) --
+youtube.com#?#ytd-rich-item-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com#?#ytd-rich-item-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com#?#ytd-grid-video-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com#?#ytd-video-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
+youtube.com#?#ytd-compact-video-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -714,3 +752,48 @@ youtube.com##grid-shelf-view-model:has(.ytwMiniGameCardViewModelHost)
 youtube.com##ytm-rich-section-renderer:has(a[href*="/post/"])
 youtube.com##ytm-rich-item-renderer:has(a[href*="/post/"])
 youtube.com##ytm-item-section-renderer:has(a[href*="/post/"])
+
+! --------------------------------------------------
+! Hide Watched Videos (Mobile)
+! --------------------------------------------------
+
+! -- Standard CSS Selectors --
+youtube.com##ytm-rich-item-renderer:has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytm-rich-item-renderer:has(.thumbnail-overlay-resume-playback-progress)
+youtube.com##ytm-video-with-context-renderer:has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytm-video-with-context-renderer:has(.thumbnail-overlay-resume-playback-progress)
+youtube.com##ytm-compact-video-renderer:has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytm-compact-video-renderer:has(.thumbnail-overlay-resume-playback-progress)
+youtube.com##ytm-playlist-video-renderer:has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com##ytm-playlist-video-renderer:has(.thumbnail-overlay-resume-playback-progress)
+
+! -- ABP Extended Selectors --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.thumbnail-overlay-resume-playback-progress)
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.thumbnail-overlay-resume-playback-progress)
+youtube.com#?#ytm-compact-video-renderer:-abp-has(ytm-thumbnail-overlay-resume-playback-renderer)
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.thumbnail-overlay-resume-playback-progress)
+youtube.com#?#ytm-playlist-video-renderer:-abp-has(ytm-thumbnail-overlay-resume-playback-renderer)
+
+! --------------------------------------------------
+! Hide Watched Videos (Soul Browser Mobile)
+! --------------------------------------------------
+
+! -- Modern Mobile View-Model Selectors --
+youtube.com##ytm-rich-item-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytm-rich-item-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com##ytm-rich-item-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment)
+youtube.com##ytm-video-with-context-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytm-video-with-context-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com##ytm-video-with-context-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment)
+youtube.com##ytm-compact-video-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytm-compact-video-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com##ytm-compact-video-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment)
+youtube.com##ytm-playlist-video-renderer:has(yt-thumbnail-overlay-progress-bar-view-model)
+youtube.com##ytm-playlist-video-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment)
+
+! -- ABP Extended Selectors (Soul Browser) --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
