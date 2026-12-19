@@ -69,6 +69,14 @@ youtube.com##ytd-upsell-dialog-renderer
 youtube.com##ytm-upsell-dialog-renderer
 youtube.com##ytm-mealbar-promo-renderer
 
+! Hide "Get Premium" Box & Banners — Shared
+youtube.com##a[href*="/premium"]
+youtube.com##button[aria-label*="Get YouTube Premium"]
+youtube.com##button[aria-label*="Get Premium"]
+youtube.com##ytm-mealbar-promo-renderer
+youtube.com##yt-mealbar-promo-renderer
+youtube.com##ytm-statement-banner-renderer
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -217,6 +225,15 @@ www.youtube.com###masthead ytd-button-renderer:has(a[href*="applinks"])
 www.youtube.com###masthead ytd-button-renderer:has(button[aria-label*="App"])
 www.youtube.com##ytd-masthead ytd-button-renderer:has(a[href*="intent://"])
 www.youtube.com##ytd-popup-container ytd-upsell-dialog-renderer
+
+! --------------------------------------------------
+! Hide "Get Premium" Box & Links (Desktop)
+! --------------------------------------------------
+
+www.youtube.com##ytd-guide-entry-renderer:has(a[href*="/premium"])
+www.youtube.com##ytd-compact-link-renderer:has(a[href*="/premium"])
+www.youtube.com##ytd-statement-banner-renderer
+www.youtube.com###masthead a[href*="/premium"]
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -535,3 +552,15 @@ youtube.com##ytm-profile-header-renderer yt-button-view-model:nth-of-type(2)
 youtube.com##.ytProfileHeaderViewModelHost yt-flexible-actions-view-model > :nth-child(2)
 youtube.com##ytm-browse a[href*="/premium"]
 youtube.com##ytm-browse button[aria-label*="Premium"]
+
+! --------------------------------------------------
+! Hide "Get Premium" Box on Me / Library Header (Mobile)
+! --------------------------------------------------
+
+youtube.com##ytm-mobile-topbar-renderer a[href*="/premium"]
+youtube.com##ytm-mobile-topbar-renderer button[aria-label*="Premium"]
+youtube.com##ytm-account-item-section-renderer:has(a[href*="/premium"])
+youtube.com##ytm-compact-link-renderer:has(a[href*="/premium"])
+youtube.com##ytm-item-section-renderer:has(a[href*="/premium"])
+youtube.com##ytm-statement-banner-renderer
+youtube.com##ytm-promo-panel-renderer
