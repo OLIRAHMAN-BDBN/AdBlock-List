@@ -77,6 +77,14 @@ youtube.com##ytm-mealbar-promo-renderer
 youtube.com##yt-mealbar-promo-renderer
 youtube.com##ytm-statement-banner-renderer
 
+! Hide Premiere & Upcoming Videos — Shared (Desktop & Mobile)
+youtube.com##yt-lockup-view-model:has([overlay-style="UPCOMING"])
+youtube.com##yt-lockup-view-model:has([aria-label*="Premiere"])
+youtube.com##yt-lockup-view-model:has([aria-label*="Premieres"])
+youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
+youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
+youtube.com#?#yt-lockup-view-model:-abp-has(span:-abp-contains(/\
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -234,6 +242,32 @@ www.youtube.com##ytd-guide-entry-renderer:has(a[href*="/premium"])
 www.youtube.com##ytd-compact-link-renderer:has(a[href*="/premium"])
 www.youtube.com##ytd-statement-banner-renderer
 www.youtube.com###masthead a[href*="/premium"]
+
+! --------------------------------------------------
+! Hide Premiere & Upcoming Videos (Desktop)
+! --------------------------------------------------
+
+! -- Standard CSS Selectors (Badge & Overlay Attributes) --
+youtube.com##ytd-rich-item-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytd-rich-item-renderer:has([aria-label*="Premiere"])
+youtube.com##ytd-rich-item-renderer:has([aria-label*="Premieres"])
+youtube.com##ytd-video-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytd-video-renderer:has([aria-label*="Premiere"])
+youtube.com##ytd-grid-video-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytd-grid-video-renderer:has([aria-label*="Premiere"])
+youtube.com##ytd-compact-video-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytd-compact-video-renderer:has([aria-label*="Premiere"])
+
+! -- ABP Extended Selectors (Badge & Metadata Text) --
+youtube.com#?#ytd-rich-item-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
+youtube.com#?#ytd-rich-item-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
+youtube.com#?#ytd-rich-item-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
+youtube.com#?#ytd-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
+youtube.com#?#ytd-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
+youtube.com#?#ytd-grid-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
+youtube.com#?#ytd-grid-video-renderer:-abp-has(#metadata-line:-abp-contains(/\bpremieres\b/i))
+youtube.com#?#ytd-compact-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
+youtube.com#?#ytd-compact-video-renderer:-abp-has(#metadata-line:-abp-
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -564,3 +598,43 @@ youtube.com##ytm-compact-link-renderer:has(a[href*="/premium"])
 youtube.com##ytm-item-section-renderer:has(a[href*="/premium"])
 youtube.com##ytm-statement-banner-renderer
 youtube.com##ytm-promo-panel-renderer
+
+! --------------------------------------------------
+! Hide Premiere & Upcoming Videos (Mobile)
+! --------------------------------------------------
+
+! -- Standard CSS Selectors (Soul Browser & Mobile Web) --
+youtube.com##ytm-rich-item-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytm-rich-item-renderer:has([aria-label*="Premiere"])
+youtube.com##ytm-rich-item-renderer:has([aria-label*="Premieres"])
+youtube.com##ytm-video-with-context-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytm-video-with-context-renderer:has([aria-label*="Premiere"])
+youtube.com##ytm-video-with-context-renderer:has([aria-label*="Premieres"])
+youtube.com##ytm-compact-video-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytm-compact-video-renderer:has([aria-label*="Premiere"])
+
+! -- ABP Extended Selectors (Badge & Metadata Text) --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
+youtube.com#?#ytm-rich-item-renderer:-abp-has(ytm-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.media-item-metadata:-abp-contains(/\bpremieres\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(ytm-badge-supported-renderer:-abp-contains(/\bpremiere\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.media-item-metadata:-abp-contains(/\bpremieres\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(premiere|premieres|upcoming)\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.compact-media-item-metadata:-abp-contains(/\bpremieres\b/i))
+
+! --------------------------------------------------
+! Hide Premiere & Upcoming Videos (Soul Browser Mobile)
+! --------------------------------------------------
+youtube.com##ytm-rich-item-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytm-rich-item-renderer:has([data-style="UPCOMING"])
+youtube.com##ytm-rich-item-renderer:has([aria-label*="Premiere"])
+youtube.com##ytm-rich-item-renderer:has([aria-label*="Premiered"])
+youtube.com##ytm-video-with-context-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytm-video-with-context-renderer:has([data-style="UPCOMING"])
+youtube.com##ytm-video-with-context-renderer:has([aria-label*="Premiere"])
+youtube.com##ytm-video-with-context-renderer:has([aria-label*="Premiered"])
+youtube.com##ytm-compact-video-renderer:has([overlay-style="UPCOMING"])
+youtube.com##ytm-compact-video-renderer:has([data-style="UPCOMING"])
+youtube.com##ytm-compact-video-renderer:has([aria-label*="Premiere"])
+youtube.com##ytm-compact-video-renderer:has([aria-label*="Premiered"])
