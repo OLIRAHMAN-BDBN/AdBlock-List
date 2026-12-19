@@ -55,6 +55,11 @@ youtube.com#?#yt-lockup-view-model:-abp-has(a.yt-lockup-metadata-view-model-wiz_
 youtube.com#?#ytd-rich-item-renderer:-abp-has(badge-shape:-abp-contains(/altered or synthetic/i))
 youtube.com#?#ytd-video-renderer:-abp-has(badge-shape:-abp-contains(/altered or synthetic/i))
 
+! Hide Videos Under 5 Minutes
+! -- New View Model Cards --
+youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -171,6 +176,26 @@ www.youtube.com#?#ytd-compact-video-renderer:-abp-has(#video-title:-abp-contains
 ! -- Shorts Shelves --
 www.youtube.com#?#ytd-reel-item-renderer:-abp-has(#video-title:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|ai generated)\b/i))
 www.youtube.com#?#ytm-shorts-lockup-view-model:-abp-has(h3:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|ai generated)\b/i))
+
+! --------------------------------------------------
+! Hide Videos Under 5 Minutes (Desktop)
+! --------------------------------------------------
+
+! -- Homepage, Subscriptions & Channel Grids --
+www.youtube.com#?#ytd-rich-item-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-rich-item-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-grid-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-grid-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
+! -- Search Results & Channel Videos --
+www.youtube.com#?#ytd-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
+! -- Watch Page Up Next / Sidebar & Playlists --
+www.youtube.com#?#ytd-compact-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-playlist-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+www.youtube.com#?#ytd-playlist-panel-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -425,3 +450,16 @@ youtube.com#?#ytm-rich-item-renderer:-abp-has(.media-item-headline:-abp-contains
 youtube.com#?#ytm-video-with-context-renderer:-abp-has(.media-item-headline:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
 youtube.com#?#ytm-compact-video-renderer:-abp-has(.compact-media-item-headline:-abp-contains(/\b(ai|a\.i\.|artificial intelligence|sora|midjourney|chatgpt|ai generated|ai voice|ai cover)\b/i))
 youtube.com#?#ytm-video-with-context-renderer:-abp-has(badge-shape:-abp-contains(/altered or synthetic/i))
+
+! --------------------------------------------------
+! Hide Videos Under 5 Minutes 
+! --------------------------------------------------
+
+! -- Homepage, Search, Up Next & Playlists --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#ytm-rich-item-renderer:-abp-has(ytm-thumbnail-overlay-time-status-renderer:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(ytm-thumbnail-overlay-time-status-renderer:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(ytm-thumbnail-overlay-time-status-renderer:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+youtube.com#?#ytm-playlist-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
