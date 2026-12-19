@@ -60,6 +60,15 @@ youtube.com#?#ytd-video-renderer:-abp-has(badge-shape:-abp-contains(/altered or 
 youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 
+! Hide "Open App" Button & Banners — Shared
+youtube.com##a[href*="intent://"]
+youtube.com##a[href*="applinks"]
+youtube.com##button[aria-label*="Open App"]
+youtube.com##button[aria-label*="Open in app"]
+youtube.com##ytd-upsell-dialog-renderer
+youtube.com##ytm-upsell-dialog-renderer
+youtube.com##ytm-mealbar-promo-renderer
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -196,6 +205,18 @@ www.youtube.com#?#ytd-compact-video-renderer:-abp-has(#time-status #text:-abp-co
 www.youtube.com#?#ytd-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 www.youtube.com#?#ytd-playlist-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
 www.youtube.com#?#ytd-playlist-panel-video-renderer:-abp-has(#time-status #text:-abp-contains(/^\s*[0-4]:[0-5][0-9]\s*$/))
+
+! --------------------------------------------------
+! Hide "Open App" Button & Banners (Desktop)
+! --------------------------------------------------
+www.youtube.com###masthead a[href*="intent://"]
+www.youtube.com###masthead a[href*="applinks"]
+www.youtube.com###masthead button[aria-label*="Open App"]
+www.youtube.com###masthead button[aria-label*="Open in app"]
+www.youtube.com###masthead ytd-button-renderer:has(a[href*="applinks"])
+www.youtube.com###masthead ytd-button-renderer:has(button[aria-label*="App"])
+www.youtube.com##ytd-masthead ytd-button-renderer:has(a[href*="intent://"])
+www.youtube.com##ytd-popup-container ytd-upsell-dialog-renderer
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
