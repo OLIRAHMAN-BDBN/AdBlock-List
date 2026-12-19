@@ -117,6 +117,13 @@ youtube.com##yt-lockup-view-model:has(#progress)
 youtube.com#?#yt-lockup-view-model:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
 youtube.com#?#yt-lockup-view-model:-abp-has(yt-thumbnail-overlay-progress-bar-view-model)
 
+! Hide Members-Only Videos — Shared (Desktop & Mobile)
+youtube.com##yt-lockup-view-model:has(.badge-style-type-members-only)
+youtube.com##yt-lockup-view-model:has([aria-label*="Members only"])
+youtube.com##yt-lockup-view-model:has([aria-label*="Members first"])
+youtube.com#?#yt-lockup-view-model:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#yt-lockup-view-model:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
+
 ! Shared UI & Metadata
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
 youtube.com##.ytThumbnailOverlayBadgeViewModelLarge.ytThumbnailOverlayBadgeViewModelTopStart.ytThumbnailOverlayBadgeViewModelHost
@@ -347,6 +354,43 @@ youtube.com#?#ytd-rich-item-renderer:-abp-has(.ytThumbnailOverlayProgressBarHost
 youtube.com#?#ytd-grid-video-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
 youtube.com#?#ytd-video-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
 youtube.com#?#ytd-compact-video-renderer:-abp-has(ytd-thumbnail-overlay-resume-playback-renderer)
+
+! --------------------------------------------------
+! Hide Members-Only Videos (Desktop)
+! --------------------------------------------------
+
+! -- Standard CSS Selectors (Badge & Aria Attributes) --
+youtube.com##ytd-rich-item-renderer:has(.badge-style-type-members-only)
+youtube.com##ytd-rich-item-renderer:has([aria-label*="Members only"])
+youtube.com##ytd-rich-item-renderer:has([aria-label*="Members first"])
+youtube.com##ytd-video-renderer:has(.badge-style-type-members-only)
+youtube.com##ytd-video-renderer:has([aria-label*="Members only"])
+youtube.com##ytd-video-renderer:has([aria-label*="Members first"])
+youtube.com##ytd-grid-video-renderer:has(.badge-style-type-members-only)
+youtube.com##ytd-grid-video-renderer:has([aria-label*="Members only"])
+youtube.com##ytd-grid-video-renderer:has([aria-label*="Members first"])
+youtube.com##ytd-compact-video-renderer:has(.badge-style-type-members-only)
+youtube.com##ytd-compact-video-renderer:has([aria-label*="Members only"])
+youtube.com##ytd-compact-video-renderer:has([aria-label*="Members first"])
+youtube.com##ytd-playlist-video-renderer:has(.badge-style-type-members-only)
+youtube.com##ytd-playlist-panel-video-renderer:has(.badge-style-type-members-only)
+
+! -- ABP Extended Selectors (Badge & Metadata Text) --
+youtube.com#?#ytd-rich-item-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-rich-item-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-rich-item-renderer:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-grid-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-grid-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-compact-video-renderer:-abp-has(ytd-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytd-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+
+! -- Members Shelves & Channel Tabs (Desktop) --
+youtube.com##ytd-rich-section-renderer:has(.badge-style-type-members-only)
+youtube.com##ytd-shelf-renderer:has(.badge-style-type-members-only)
+youtube.com##yt-tab-shape[tab-title="Membership"]
+youtube.com##yt-tab-shape[tab-title="Members"]
 
 ! --------------------------------------------------
 ! Thumbnails & Hover Effects (Desktop)
@@ -797,3 +841,57 @@ youtube.com##ytm-playlist-video-renderer:has(.ytThumbnailOverlayProgressBarHostW
 youtube.com#?#ytm-rich-item-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
 youtube.com#?#ytm-video-with-context-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
 youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytThumbnailOverlayProgressBarHostWatchedProgressBar)
+
+! --------------------------------------------------
+! Hide Members-Only Videos (Mobile)
+! --------------------------------------------------
+
+! -- Standard CSS Selectors --
+youtube.com##ytm-rich-item-renderer:has(.badge-style-type-members-only)
+youtube.com##ytm-rich-item-renderer:has([aria-label*="Members only"])
+youtube.com##ytm-rich-item-renderer:has([aria-label*="Members first"])
+youtube.com##ytm-video-with-context-renderer:has(.badge-style-type-members-only)
+youtube.com##ytm-video-with-context-renderer:has([aria-label*="Members only"])
+youtube.com##ytm-video-with-context-renderer:has([aria-label*="Members first"])
+youtube.com##ytm-compact-video-renderer:has(.badge-style-type-members-only)
+youtube.com##ytm-compact-video-renderer:has([aria-label*="Members only"])
+youtube.com##ytm-compact-video-renderer:has([aria-label*="Members first"])
+youtube.com##ytm-playlist-video-renderer:has(.badge-style-type-members-only)
+
+! -- ABP Extended Selectors --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(ytm-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.media-item-metadata:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(ytm-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.media-item-metadata:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(ytm-badge-supported-renderer:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.compact-media-item-metadata:-abp-contains(/\b(members only|members first)\b/i))
+
+! -- Members Shelves & Channel Tabs (Mobile) --
+youtube.com##ytm-rich-section-renderer:has(.badge-style-type-members-only)
+youtube.com##ytm-item-section-renderer:has(.badge-style-type-members-only)
+youtube.com##ytm-shelf-renderer:has(.badge-style-type-members-only)
+youtube.com##a[role="tab"][href$="/membership"]
+youtube.com##a[role="tab"][href$="/members"]
+
+! --------------------------------------------------
+! Hide Members-Only Videos (Soul Browser Mobile)
+! --------------------------------------------------
+
+! -- Modern Mobile View-Model Selectors --
+youtube.com##ytm-rich-item-renderer:has(badge-shape[aria-label*="Members only"])
+youtube.com##ytm-rich-item-renderer:has(badge-shape[aria-label*="Members first"])
+youtube.com##ytm-rich-item-renderer:has(.ytBadgeShapeModern[aria-label*="Members only"])
+youtube.com##ytm-video-with-context-renderer:has(badge-shape[aria-label*="Members only"])
+youtube.com##ytm-video-with-context-renderer:has(badge-shape[aria-label*="Members first"])
+youtube.com##ytm-video-with-context-renderer:has(.ytBadgeShapeModern[aria-label*="Members only"])
+youtube.com##ytm-compact-video-renderer:has(badge-shape[aria-label*="Members only"])
+youtube.com##ytm-compact-video-renderer:has(badge-shape[aria-label*="Members first"])
+youtube.com##ytm-playlist-video-renderer:has(badge-shape[aria-label*="Members only"])
+
+! -- ABP Extended Selectors (Soul Browser) --
+youtube.com#?#ytm-rich-item-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-rich-item-renderer:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-video-with-context-renderer:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(.ytBadgeShapeText:-abp-contains(/\b(members only|members first)\b/i))
+youtube.com#?#ytm-compact-video-renderer:-abp-has(badge-shape:-abp-contains(/\b(members only|members first)\b/i))
